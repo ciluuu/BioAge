@@ -2,12 +2,14 @@
 
 Chaque fold entraine la logistique sur un jeu augmente (version complete + copies
 masquees) puis evalue sur le fold de validation COMPLET, pour garder des chiffres
-comparables aux autres modeles.
+comparables aux autres modeles. Le modele de chaque fold est sauvegarde dans
+models/cv_folds/ (meme format que models/logistique.pkl).
 """
 import json
 import sys
 from pathlib import Path
 
+import joblib
 import numpy as np
 import pandas as pd
 from sklearn.linear_model import LogisticRegression
@@ -21,6 +23,7 @@ from src.masquage.masquage import augmenter_avec_manquants
 
 CHEMIN_TRAIN = Path("data/processed/train.csv")
 CHEMIN_SORTIE = Path("results/logistique/cv_5_folds.json")
+DOSSIER_FOLDS = Path("models/cv_folds")
 NOMBRE_FOLDS = 5
 GRAINE = 42
 BIOMARQUEURS = [
@@ -61,11 +64,14 @@ def faire_cv():
     """Lance la CV 5-folds et retourne les metriques agregees."""
     X, y = charger_donnees()
     kfold = StratifiedKFold(n_splits=NOMBRE_FOLDS, shuffle=True, random_state=GRAINE)
+    DOSSIER_FOLDS.mkdir(parents=True, exist_ok=True)
 
     aucs, briers, eces = [], [], []
 
     for num_fold, (idx_tr, idx_val) in enumerate(kfold.split(X, y), start=1):
         modele, scaler = entrainer_fold(X[idx_tr], y[idx_tr])
+        joblib.dump({"modele": modele, "scaler": scaler},
+                    DOSSIER_FOLDS / f"logistique_fold_{num_fold}.pkl")
 
         # Evaluation sur le fold de validation COMPLET (masque tout a 1)
         X_val_std = scaler.transform(X[idx_val]).astype(np.float32)

@@ -2,7 +2,9 @@
 
 Chaque fold entraine sur un jeu augmente (version complete + copies masquees,
 colonnes manquant_<X>) et evalue sur le fold de validation COMPLET.
-Memes hyperparametres que scripts/entrainer_ft_transformer.py.
+Memes hyperparametres que scripts/entrainement/entrainer_ft_transformer.py.
+Le modele de chaque fold et ses moyennes d'imputation sont sauvegardes dans
+models/cv_folds/.
 """
 import json
 import sys
@@ -22,6 +24,7 @@ from src.masquage.masquage import tirer_masque
 
 CHEMIN_TRAIN = Path("data/processed/train.csv")
 CHEMIN_SORTIE = Path("results/ft_transformer/cv_5_folds.json")
+DOSSIER_FOLDS = Path("models/cv_folds")
 NOMBRE_FOLDS = 5
 GRAINE = 42
 BIOMARQUEURS = [
@@ -103,6 +106,7 @@ def faire_cv():
     df = charger_donnees()
     cible = df["deces_10_ans"]
     kfold = StratifiedKFold(n_splits=NOMBRE_FOLDS, shuffle=True, random_state=GRAINE)
+    DOSSIER_FOLDS.mkdir(parents=True, exist_ok=True)
 
     aucs, briers, eces = [], [], []
 
@@ -115,6 +119,8 @@ def faire_cv():
 
         modele = construire_modele()
         modele.fit(train=train_aug)
+        modele.save_model(str(DOSSIER_FOLDS / f"ft_transformer_fold_{num_fold}"))
+        moyennes_bio.to_json(DOSSIER_FOLDS / f"ft_transformer_fold_{num_fold}_moyennes.json")
 
         val_complet = ajouter_colonnes_manquant_a_zero(val_fold)
         preds = modele.predict(val_complet.drop(columns=["deces_10_ans"]))
