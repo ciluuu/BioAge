@@ -1,0 +1,135 @@
+{
+  "nhanes3": {
+    "tranches": {
+      "20-29": {
+        "ignoree": "trop peu de décès"
+      },
+      "30-39": {
+        "n_femmes": 1630,
+        "n_hommes": 1250,
+        "deces_femmes": 20,
+        "deces_hommes": 14,
+        "ecart": 0.8874443951175408,
+        "ecart_type": 4.105316748491434,
+        "ic_bas": -6.710202215360784,
+        "ic_haut": 9.061580470868822
+      },
+      "40-49": {
+        "n_femmes": 1133,
+        "n_hommes": 1003,
+        "deces_femmes": 35,
+        "deces_hommes": 38,
+        "ecart": -2.153405433329681,
+        "ecart_type": 2.6087498944316954,
+        "ic_bas": -7.624128536169348,
+        "ic_haut": 2.8097406615373774
+      },
+      "50-59": {
+        "n_femmes": 795,
+        "n_hommes": 619,
+        "deces_femmes": 62,
+        "deces_hommes": 52,
+        "ecart": -0.8139505233475859,
+        "ecart_type": 2.0599659045608614,
+        "ic_bas": -4.744584790694404,
+        "ic_haut": 3.106299607371488
+      },
+      "60-69": {
+        "n_femmes": 779,
+        "n_hommes": 732,
+        "deces_femmes": 145,
+        "deces_hommes": 204,
+        "ecart": -5.0668690407928665,
+        "ecart_type": 1.2190808042808137,
+        "ic_bas": -7.405974652814426,
+        "ic_haut": -2.6806986384878453
+      },
+      "70-79": {
+        "n_femmes": 554,
+        "n_hommes": 463,
+        "deces_femmes": 205,
+        "deces_hommes": 278,
+        "ecart": -7.672219154675872,
+        "ecart_type": 1.0265391446799288,
+        "ic_bas": -9.639745135389612,
+        "ic_haut": -5.703015163941729
+      },
+      "80-90": {
+        "n_femmes": 397,
+        "n_hommes": 362,
+        "deces_femmes": 313,
+        "deces_hommes": 326,
+        "ecart": -4.772265199603154,
+        "ecart_type": 1.0299540935767113,
+        "ic_bas": -6.822030052130316,
+        "ic_haut": -2.740100936230158
+      }
+    },
+    "moyenne_ponderee": -5.203587767088531,
+    "ic_bas": -6.3339801988613935,
+    "ic_haut": -4.073195335315669
+  },
+  "nhanes4": {
+    "tranches": {
+      "20-29": {
+        "ignoree": "trop peu de décès"
+      },
+      "30-39": {
+        "ignoree": "trop peu de décès"
+      },
+      "40-49": {
+        "n_femmes": 1059,
+        "n_hommes": 1048,
+        "deces_femmes": 26,
+        "deces_hommes": 39,
+        "ecart": -4.62332401108506,
+        "ecart_type": 2.880664165495454,
+        "ic_bas": -10.333721187228123,
+        "ic_haut": 0.8360909876835175
+      },
+      "50-59": {
+        "n_femmes": 791,
+        "n_hommes": 742,
+        "deces_femmes": 33,
+        "deces_hommes": 59,
+        "ecart": -7.245687437758974,
+        "ecart_type": 2.532405040959133,
+        "ic_bas": -12.303367155136266,
+        "ic_haut": -2.5319827221010573
+      },
+      "60-69": {
+        "n_femmes": 898,
+        "n_hommes": 821,
+        "deces_femmes": 94,
+        "deces_hommes": 150,
+        "ecart": -6.555022913620334,
+        "ecart_type": 1.4534278923837893,
+        "ic_bas": -9.563477845075415,
+        "ic_haut": -3.738113573975617
+      },
+      "70-79": {
+        "n_femmes": 560,
+        "n_hommes": 587,
+        "deces_femmes": 128,
+        "deces_hommes": 238,
+        "ecart": -7.631169643468866,
+        "ecart_type": 1.1777016534844167,
+        "ic_bas": -9.987105308470214,
+        "ic_haut": -5.480848709138292
+      },
+      "80-90": {
+        "n_femmes": 364,
+        "n_hommes": 290,
+        "deces_femmes": 203,
+        "deces_hommes": 215,
+        "ecart": -5.651164625493209,
+        "ecart_type": 1.082829310237624,
+        "ic_bas": -7.922837272294447,
+        "ic_haut": -3.6556901410558478
+      }
+    },
+    "moyenne_ponderee": -6.503352460616759,
+    "ic_bas": -7.789136911588952,
+    "ic_haut": -5.217568009644567
+  }
+}
