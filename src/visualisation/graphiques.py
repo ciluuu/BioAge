@@ -24,7 +24,7 @@ def reliability_diagram(resultats_par_modele, n_bins=10):
     fig, ax = plt.subplots(figsize=(7, 7))
     ax.plot([0, 1], [0, 1], "k--", label="Calibration parfaite", alpha=0.5)
     for nom, donnees in resultats_par_modele.items():
-        proba_moy, taux_reel = calibration_curve(
+        taux_reel, proba_moy = calibration_curve(
             donnees["y_vrai"], donnees["probas"], n_bins=n_bins
         )
         ax.plot(proba_moy, taux_reel, marker="o",
