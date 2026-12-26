@@ -5,37 +5,44 @@ import numpy as np
 import torch
 from torch import nn
 from torch.utils.data import DataLoader, TensorDataset
-from sklearn.metrics import roc_auc_score
+from sklearn.metrics import log_loss
 
 from src.conversion import risque_vers_age_biologique
+from src.masquage.masquage import augmenter_avec_manquants
 
 NB_FEATURES = 11                                   # age + sexe + 9 biomarqueurs
 CHEMIN_MODELE = Path("models/mlp.pt")
 
 
-class MLP(nn.Module):
-    """Reseau 22 -> 64 -> 32 -> 1 logit. Classe imposee par PyTorch."""
+COUCHES_DEFAUT = (64, 32)
 
-    def __init__(self, dropout=0.2):
+
+class MLP(nn.Module):
+    """Reseau 22 -> couches cachees -> 1 logit (par defaut 22 -> 64 -> 32 -> 1).
+
+    Classe imposee par PyTorch.
+    """
+
+    def __init__(self, dropout=0.2, couches=COUCHES_DEFAUT):
         super().__init__()
-        self.reseau = nn.Sequential(
-            nn.Linear(NB_FEATURES * 2, 64),
-            nn.ReLU(),
-            nn.Dropout(dropout),
-            nn.Linear(64, 32),
-            nn.ReLU(),
-            nn.Dropout(dropout),
-            nn.Linear(32, 1),
-        )
+        self.dropout = dropout
+        self.couches = tuple(couches)
+        etapes = []
+        taille_entree = NB_FEATURES * 2
+        for taille in self.couches:
+            etapes += [nn.Linear(taille_entree, taille), nn.ReLU(), nn.Dropout(dropout)]
+            taille_entree = taille
+        etapes.append(nn.Linear(taille_entree, 1))
+        self.reseau = nn.Sequential(*etapes)
 
     def forward(self, x):
         return self.reseau(x)
 
 
-def construire_modele(dropout=0.2, graine=42):
+def construire_modele(dropout=0.2, graine=42, couches=COUCHES_DEFAUT):
     """Fabrique un MLP neuf avec graine fixee pour reproductibilite."""
     torch.manual_seed(graine)
-    return MLP(dropout=dropout)
+    return MLP(dropout=dropout, couches=couches)
 
 
 def standardiser(X_reference, X_a_transformer):
@@ -67,6 +74,18 @@ def ajouter_masque_complet(X):
     """Concatene un masque tout a 1 (donnees completes, pas de masquage)."""
     masque = np.ones_like(X)
     return np.concatenate([X, masque], axis=1).astype(np.float32)
+
+
+def preparer_validation(X_val_std, y_val, graine=42):
+    """Validation de l'early stopping : version complete + 3 copies masquees.
+
+    Les masques sont tires une fois (graine fixe) et restent les memes a chaque
+    epoch. Renvoie (X | masque) de forme (4n, 22) et les cibles repetees.
+    """
+    X_aug, masque_aug, y_aug = augmenter_avec_manquants(
+        X_val_std, y_val, n_copies=3, taux_max=7, valeur_manquante=0.0, graine=graine,
+    )
+    return np.concatenate([X_aug, masque_aug], axis=1).astype(np.float32), y_aug
 
 
 def predire_probas(modele, X_prepare):
@@ -106,17 +125,23 @@ def _un_pas(modele, X_batch, y_batch, optimiseur, loss_fn):
 def entrainer_avec_early_stopping(X_tr_std, y_tr, X_val_std, y_val,
                                    nb_epochs=100, patience=10,
                                    batch_size=128, lr=1e-3,
-                                   weight_decay=1e-5, dropout=0.2):
-    """Boucle d'entrainement avec early stopping sur l'AUC validation.
+                                   weight_decay=1e-5, dropout=0.2,
+                                   couches=COUCHES_DEFAUT):
+    """Boucle d'entrainement avec early stopping sur la perte de validation.
+
+    La perte de validation est la log loss (entropie croisee), la meme perte que
+    l'entrainement : elle tient compte du classement ET de la calibration. Elle est
+    calculee sur la validation complete + 3 copies masquees (preparer_validation),
+    car le modele doit rester juste quand des biomarqueurs manquent.
 
     Renvoie un modele neuf avec les meilleurs poids restaures.
     """
-    modele = construire_modele(dropout=dropout)
+    modele = construire_modele(dropout=dropout, couches=couches)
     optimiseur = torch.optim.Adam(modele.parameters(), lr=lr, weight_decay=weight_decay)
     loss_fn = nn.BCEWithLogitsLoss()
-    X_val_prepare = ajouter_masque_complet(X_val_std)
+    X_val_prepare, y_val_aug = preparer_validation(X_val_std, y_val)
 
-    meilleure_auc = 0.0
+    meilleure_perte = np.inf
     meilleur_etat = None
     patience_restante = patience
 
@@ -124,10 +149,10 @@ def entrainer_avec_early_stopping(X_tr_std, y_tr, X_val_std, y_val,
         X_tr_prepare = masquer_aleatoire(X_tr_std, graine=epoch)
         entrainer_une_epoch(modele, X_tr_prepare, y_tr, batch_size, optimiseur, loss_fn)
         probas_val = predire_probas(modele, X_val_prepare)
-        auc = roc_auc_score(y_val, probas_val)
+        perte_val = log_loss(y_val_aug, probas_val, labels=[0, 1])
 
-        if auc > meilleure_auc:
-            meilleure_auc = auc
+        if perte_val < meilleure_perte:
+            meilleure_perte = perte_val
             meilleur_etat = {cle: v.clone() for cle, v in modele.state_dict().items()}
             patience_restante = patience
         else:
@@ -140,10 +165,12 @@ def entrainer_avec_early_stopping(X_tr_std, y_tr, X_val_std, y_val,
 
 
 def sauvegarder_modele(modele, moyennes, ecarts_types, chemin=CHEMIN_MODELE):
-    """Serialise le modele et les stats de standardisation."""
+    """Serialise le modele, son architecture et les stats de standardisation."""
     chemin.parent.mkdir(parents=True, exist_ok=True)
     torch.save({
         "poids": modele.state_dict(),
+        "couches": modele.couches,
+        "dropout": modele.dropout,
         "moyennes": moyennes,
         "ecarts_types": ecarts_types,
     }, chemin)
@@ -152,7 +179,9 @@ def sauvegarder_modele(modele, moyennes, ecarts_types, chemin=CHEMIN_MODELE):
 def charger_modele(chemin=CHEMIN_MODELE):
     """Fonction pure : prend un chemin, renvoie un dict. Pas de cache global."""
     contenu = torch.load(chemin, map_location="cpu", weights_only=False)
-    modele = construire_modele()
+    # les anciens modeles n'enregistraient pas leur architecture : celle par defaut
+    modele = construire_modele(dropout=contenu.get("dropout", 0.2),
+                               couches=contenu.get("couches", COUCHES_DEFAUT))
     modele.load_state_dict(contenu["poids"])
     modele.eval()
     return {
