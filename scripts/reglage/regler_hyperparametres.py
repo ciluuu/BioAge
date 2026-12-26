@@ -1,17 +1,20 @@
-"""Reglage des hyperparametres du MLP et du FT-Transformer (jeton appris).
+"""Reglage des hyperparametres de la logistique, du MLP et du FT-Transformer (jeton appris).
 
-Meme procedure pour les deux modeles, fixee AVANT de lancer.
+Meme procedure et meme regle de choix pour les trois modeles, fixees AVANT de lancer.
 
-Grilles : 8 configurations chacune, meme structure (taille x profondeur x dropout).
+Grilles :
+    Logistique : force de regularisation C {0.01, 0.1, 1, 10} (1 = valeur par defaut).
     MLP : largeur {32, 64} x couches cachees {1, 2} x dropout {0.1, 0.3}
           (2 couches = largeur puis largeur / 2, comme 64 -> 32)
     FT  : dimension des jetons {16, 32} x blocs d'attention {1, 3} x dropout {0.1, 0.3}
           (8 tetes d'attention, mode "jeton_appris")
-Fixe pour tous : Adam, lr 1e-3, weight decay 1e-5, lots de 128, 100 epochs au plus,
-early stopping sur la perte de validation (log loss, patience 10). La validation compte
-10 % des personnes du train du fold, tirees avant toute augmentation, et contient leur
-version complete + 3 copies masquees. Chaque modele garde sa recette d'entrainement :
-nouveau masque a chaque epoch pour le MLP, jeu augmente x4 pour le FT.
+Recette de la logistique (comme scripts/cross_validation/cv_logistique.py) : tout le train
+du fold, centrage-reduction, jeu augmente x4, entrainement jusqu'a convergence.
+Fixe pour le MLP et le FT : Adam, lr 1e-3, weight decay 1e-5, lots de 128, 100 epochs au
+plus, early stopping sur la perte de validation (log loss, patience 10). La validation
+compte 10 % des personnes du train du fold, tirees avant toute augmentation, et contient
+leur version complete + 3 copies masquees. Nouveau masque a chaque epoch pour le MLP,
+jeu augmente x4 pour le FT.
 
 Folds : les memes que les autres modeles (StratifiedKFold 5, graine 42). Evaluation sur
 chaque fold de validation, de 0 a 7 biomarqueurs masques, avec les memes masques que
@@ -27,9 +30,11 @@ Critere et regle de choix :
     4. Regle d'une erreur-type, appariee : une configuration est equivalente a la
        meilleure si son ecart moyen au meilleur, fold par fold, est inferieur a
        l'erreur-type de cet ecart (ecart-type des 5 ecarts / racine de 5). Parmi les
-       configurations equivalentes, on garde celle qui a le moins de parametres.
+       configurations equivalentes, on garde celle qui a le moins de parametres ; a
+       nombre de parametres egal, celle qui a le critere le plus bas.
 
 Usage :
+    python -m scripts.reglage.regler_hyperparametres --modele logistique
     python -m scripts.reglage.regler_hyperparametres --modele mlp
     python -m scripts.reglage.regler_hyperparametres --modele ft
     ajouter --essai pour une verification rapide (1 fold, 3 epochs, 2 configurations).
@@ -42,8 +47,11 @@ import sys
 import time
 from pathlib import Path
 
+import joblib
 import numpy as np
+from sklearn.linear_model import LogisticRegression
 from sklearn.model_selection import StratifiedKFold, train_test_split
+from sklearn.preprocessing import StandardScaler
 
 sys.path.insert(0, str(Path(__file__).parent.parent.parent))
 from scripts.analyse.analyser_fiabilite import (
@@ -52,7 +60,9 @@ from scripts.analyse.analyser_fiabilite import (
 from src.ft_transformer import ft_pytorch
 from src.masquage.masquage import augmenter_avec_manquants
 from src.mlp import mlp
-from src.prediction.prediction_lot import predire_lot_ft_pytorch, predire_lot_mlp
+from src.prediction.prediction_lot import (
+    predire_lot_ft_pytorch, predire_lot_logistique, predire_lot_mlp,
+)
 
 DOSSIER_SORTIE = Path("results/reglage")
 DOSSIER_MODELES = Path("models/reglage")
@@ -61,6 +71,7 @@ PART_EARLY_STOPPING = 0.1
 DERIVE_MAX = 0.05          # variation relative maximale du risque moyen entre 0 et 7 manquants
 
 GRILLES = {
+    "logistique": [{"C": C} for C in (0.01, 0.1, 1.0, 10.0)],
     "mlp": [{"couches": [largeur] if profondeur == 1 else [largeur, largeur // 2],
              "dropout": dropout}
             for largeur in (32, 64) for profondeur in (1, 2) for dropout in (0.1, 0.3)],
@@ -70,14 +81,16 @@ GRILLES = {
 
 
 def nom_configuration(modele, config):
-    """Nom court et lisible, par exemple mlp_64-32_d0.3 ou ft_dim32_b3_d0.1."""
+    """Nom court et lisible, par exemple logistique_C1.0, mlp_64-32_d0.3 ou ft_dim32_b3_d0.1."""
+    if modele == "logistique":
+        return f"logistique_C{config['C']}"
     if modele == "mlp":
         return f"mlp_{'-'.join(map(str, config['couches']))}_d{config['dropout']}"
     return f"ft_dim{config['dim']}_b{config['nb_blocs']}_d{config['dropout']}"
 
 
-def entrainer_fold(modele, config, X_app, y_app, X_arret, y_arret, nb_epochs):
-    """Entraine un modele sur un fold.
+def entrainer_fold(modele, config, X_tr, y_tr, nb_epochs):
+    """Entraine un modele sur le train d'un fold, avec la recette de ce modele.
 
     Returns
     -------
@@ -85,6 +98,21 @@ def entrainer_fold(modele, config, X_app, y_app, X_arret, y_arret, nb_epochs):
     a_sauvegarder : fonction (chemin) -> None
     nb_parametres : int
     """
+    if modele == "logistique":
+        scaler = StandardScaler().fit(X_tr)
+        X_aug, masque_aug, y_aug = augmenter_avec_manquants(
+            scaler.transform(X_tr).astype(np.float32), y_tr,
+            n_copies=3, taux_max=7, valeur_manquante=0.0, graine=GRAINE)
+        regression = LogisticRegression(C=config["C"], max_iter=1000, random_state=GRAINE).fit(
+            np.concatenate([X_aug, masque_aug], axis=1), y_aug)
+        donnees = {"modele": regression, "scaler": scaler}
+        return (lambda X, p: predire_lot_logistique(X, p, donnees=donnees),
+                lambda chemin: joblib.dump(donnees, chemin.with_suffix(".pkl")),
+                int(regression.coef_.size + regression.intercept_.size))
+
+    # MLP et FT : 10 % des personnes pour l'early stopping, avant toute augmentation
+    X_app, X_arret, y_app, y_arret = train_test_split(
+        X_tr, y_tr, test_size=PART_EARLY_STOPPING, stratify=y_tr, random_state=GRAINE)
     if modele == "mlp":
         X_app_std, moyennes, ecarts_types = mlp.standardiser(X_app, X_app)
         X_arret_std = (X_arret - moyennes) / ecarts_types
@@ -127,13 +155,10 @@ def evaluer_configuration(modele, config, X, y, essai):
     nb_parametres = None
 
     for num_fold, (idx_tr, idx_val) in enumerate(folds, start=1):
-        X_app, X_arret, y_app, y_arret = train_test_split(
-            X[idx_tr], y[idx_tr], test_size=PART_EARLY_STOPPING,
-            stratify=y[idx_tr], random_state=GRAINE,
-        )
         predire, sauvegarder, nb_parametres = entrainer_fold(
-            modele, config, X_app, y_app, X_arret, y_arret, nb_epochs=3 if essai else 100)
+            modele, config, X[idx_tr], y[idx_tr], nb_epochs=3 if essai else 100)
         if not essai:
+            DOSSIER_MODELES.mkdir(parents=True, exist_ok=True)
             sauvegarder(DOSSIER_MODELES / f"{nom}_fold_{num_fold}.pt")
 
         X_val, y_val = X[idx_val], y[idx_val]
@@ -179,7 +204,8 @@ def choisir(resultats):
         if nom == meilleure or ecarts.mean() < erreur_type:
             equivalentes[nom] = {"ecart_moyen": float(ecarts.mean()),
                                  "erreur_type": float(erreur_type)}
-    retenue = min(equivalentes, key=lambda nom: gardees[nom]["parametres"])
+    retenue = min(equivalentes,
+                  key=lambda nom: (gardees[nom]["parametres"], gardees[nom]["critere"]))
     return retenue, {
         "ecartees_par_derive": sorted(set(resultats) - set(gardees)),
         "meilleure_au_critere": meilleure,
@@ -227,7 +253,7 @@ def main():
     print(f"\nEcartees (derive > 5 %) : {detail.get('ecartees_par_derive')}")
     print(f"Meilleure au critere : {detail.get('meilleure_au_critere')}")
     print(f"Equivalentes : {list(detail.get('equivalentes', {}))}")
-    print(f"Retenue (moins de parametres parmi les equivalentes) : {retenue}")
+    print(f"Retenue (moins de parametres parmi les equivalentes, puis critere) : {retenue}")
 
     if essai:
         print("\nEssai termine : rien n'est enregistre.")
