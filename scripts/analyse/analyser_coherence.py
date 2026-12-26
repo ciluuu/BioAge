@@ -16,6 +16,9 @@ L'age biologique est sur une echelle commune aux deux sexes (conversion
 PhenoAge) : a valeurs egales, l'ecart homme/femme reflete la difference de
 mortalite entre les sexes.
 
+Les 4 modeles sont les versions finales, chargees par charger_predicteurs_finaux
+(scripts/analyse/analyser_fiabilite.py).
+
 Resultats dans results/fiabilite/coherence.json, sensibilite_masquage.png
 et effet_biomarqueurs.png.
 """
@@ -27,14 +30,9 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).parent.parent.parent))
+from scripts.analyse.analyser_fiabilite import charger_predicteurs_finaux
 from src.conversion.conversion import risque_vers_age_biologique
-from src.ft_transformer.ft_transformer import charger_modele_ft
-from src.mlp.mlp import charger_modele as charger_modele_mlp
-from src.prediction.prediction_lot import (
-    BIOMARQUEURS, moyennes_train_bio, predire_lot_ft,
-    predire_lot_logistique, predire_lot_mlp, predire_lot_tabpfn,
-)
-from src.tabpfn.tabpfn import charger_modele_tabpfn
+from src.prediction.prediction_lot import BIOMARQUEURS
 
 GRAINE = 42
 CHEMIN_SORTIE = Path("results/fiabilite")
@@ -223,17 +221,8 @@ def tracer_effets(resultats):
 def main():
     CHEMIN_SORTIE.mkdir(parents=True, exist_ok=True)
 
-    print("Chargement des 4 modeles...")
-    donnees_mlp = charger_modele_mlp()
-    modele_ft = charger_modele_ft()
-    modele_tabpfn = charger_modele_tabpfn()
-    moyennes_bio = moyennes_train_bio()
-    predicteurs = {
-        "logistique": predire_lot_logistique,
-        "mlp": lambda X, p: predire_lot_mlp(donnees_mlp, X, p),
-        "ft_transformer": lambda X, p: predire_lot_ft(modele_ft, X, p, moyennes_bio),
-        "tabpfn": lambda X, p: predire_lot_tabpfn(modele_tabpfn, X, p),
-    }
+    print("Chargement des 4 modeles finaux...")
+    predicteurs = charger_predicteurs_finaux()
 
     # Masques tires une seule fois : identiques pour les 4 modeles et les deux sexes
     rng = np.random.default_rng(GRAINE)

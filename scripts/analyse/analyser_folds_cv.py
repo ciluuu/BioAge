@@ -11,6 +11,11 @@
 Les memes masques servent pour les 4 modeles. Resultats dans results/fiabilite/
 (folds_cv.json, folds_cv.npz). Les figures sont tracees par
 scripts/analyse/tracer_figures_manquants.py, a partir de folds_cv.json.
+
+Modeles de fold : pour la logistique, le MLP et le FT-Transformer, ceux de la
+configuration retenue par le reglage (models/reglage/, results/reglage/). TabPFN n'a
+pas change : ses predictions sont relues dans folds_cv.npz (memes folds, memes
+masques), ce qui evite plusieurs heures de calcul.
 """
 import json
 import sys
@@ -18,43 +23,45 @@ from pathlib import Path
 
 import joblib
 import numpy as np
-import pandas as pd
-from pytorch_tabular import TabularModel
 from sklearn.model_selection import StratifiedKFold
-from tabpfn import TabPFNClassifier
 
 sys.path.insert(0, str(Path(__file__).parent.parent.parent))
 from scripts.analyse.analyser_fiabilite import (
-    CHEMIN_TEST, CHEMIN_TRAIN, GRAINE, NIVEAUX_MANQUANTS,
+    CHEMIN_TEST, CHEMIN_TRAIN, DESCRIPTION_MODELES, GRAINE, MODELES, NIVEAUX_MANQUANTS,
     ages_depuis_risques, calculer_metriques, charger, tirer_masques_fixes,
 )
+from src.ft_transformer.ft_pytorch import charger_modele as charger_modele_ft_pytorch
 from src.mlp.mlp import charger_modele as charger_modele_mlp
 from src.prediction.prediction_lot import (
-    predire_lot_ft, predire_lot_logistique, predire_lot_mlp, predire_lot_tabpfn,
+    predire_lot_ft_pytorch, predire_lot_logistique, predire_lot_mlp,
 )
 
-DOSSIER_FOLDS = Path("models/cv_folds")
+DOSSIER_REGLAGE = Path("models/reglage")
 CHEMIN_SORTIE = Path("results/fiabilite")
 NOMBRE_FOLDS = 5
 NIVEAUX_INCERTITUDE = [0, 7]       # test complet, puis 2 biomarqueurs seulement
-MODELES = ("logistique", "mlp", "ft_transformer", "tabpfn")
+MODELES_REUTILISES = ("tabpfn",)   # modele inchange : predictions relues dans folds_cv.npz
+FICHIERS_REGLAGE = {"logistique": "reglage_logistique.json", "mlp": "reglage_mlp.json",
+                    "ft_transformer": "reglage_ft.json"}
+
+
+def configuration_retenue(nom_modele):
+    """Nom de la configuration retenue par le reglage, par exemple mlp_64_d0.1."""
+    with open(Path("results/reglage") / FICHIERS_REGLAGE[nom_modele]) as fichier:
+        return json.load(fichier)["choix"]["retenue"]
 
 
 def charger_predicteurs_fold(num_fold):
-    """Les 4 modeles du fold, chacun sous forme de fonction (X, presents) -> probas."""
-    donnees_log = joblib.load(DOSSIER_FOLDS / f"logistique_fold_{num_fold}.pkl")
-    donnees_mlp = charger_modele_mlp(DOSSIER_FOLDS / f"mlp_fold_{num_fold}.pt")
-    modele_ft = TabularModel.load_model(str(DOSSIER_FOLDS / f"ft_transformer_fold_{num_fold}"))
-    moyennes_ft = pd.read_json(str(DOSSIER_FOLDS / f"ft_transformer_fold_{num_fold}_moyennes.json"),
-                               typ="series")
-    contexte = np.load(DOSSIER_FOLDS / f"tabpfn_fold_{num_fold}.npz")
-    modele_tabpfn = TabPFNClassifier(device="cpu", ignore_pretraining_limits=True)
-    modele_tabpfn.fit(contexte["X"], contexte["y"])
+    """Les modeles recalcules du fold, chacun sous forme de fonction (X, presents) -> probas."""
+    retenues = {nom: configuration_retenue(nom) for nom in FICHIERS_REGLAGE}
+    donnees_log = joblib.load(DOSSIER_REGLAGE / f"{retenues['logistique']}_fold_{num_fold}.pkl")
+    donnees_mlp = charger_modele_mlp(DOSSIER_REGLAGE / f"{retenues['mlp']}_fold_{num_fold}.pt")
+    donnees_ft = charger_modele_ft_pytorch(
+        DOSSIER_REGLAGE / f"{retenues['ft_transformer']}_fold_{num_fold}.pt")
     return {
         "logistique": lambda X, p: predire_lot_logistique(X, p, donnees=donnees_log),
         "mlp": lambda X, p: predire_lot_mlp(donnees_mlp, X, p),
-        "ft_transformer": lambda X, p: predire_lot_ft(modele_ft, X, p, moyennes_ft),
-        "tabpfn": lambda X, p: predire_lot_tabpfn(modele_tabpfn, X, p),
+        "ft_transformer": lambda X, p: predire_lot_ft_pytorch(donnees_ft, X, p),
     }
 
 
@@ -96,10 +103,14 @@ def main():
     kfold = StratifiedKFold(n_splits=NOMBRE_FOLDS, shuffle=True, random_state=GRAINE)
     folds = list(kfold.split(X_train, y_train))
 
-    probas_oof = {nom: np.zeros((len(NIVEAUX_MANQUANTS), len(X_train)), dtype=np.float32)
-                  for nom in MODELES}
-    ages_test = {nom: np.zeros((len(NIVEAUX_INCERTITUDE), NOMBRE_FOLDS, len(X_test)))
-                 for nom in MODELES}
+    # TabPFN : predictions relues dans les resultats precedents
+    sauvegarde = np.load(CHEMIN_SORTIE / "folds_cv.npz")
+    probas_oof = {nom: sauvegarde[f"probas_oof_{nom}"] for nom in MODELES_REUTILISES}
+    ages_test = {nom: sauvegarde[f"ages_test_{nom}"] for nom in MODELES_REUTILISES}
+    for nom in MODELES:
+        if nom not in MODELES_REUTILISES:
+            probas_oof[nom] = np.zeros((len(NIVEAUX_MANQUANTS), len(X_train)), dtype=np.float32)
+            ages_test[nom] = np.zeros((len(NIVEAUX_INCERTITUDE), NOMBRE_FOLDS, len(X_test)))
     masques_test = {k: tirer_masques_fixes(len(X_test), k, graine=GRAINE)
                     for k in NIVEAUX_INCERTITUDE}
 
@@ -137,7 +148,8 @@ def main():
         print(f"  {nom:15s} | {valeurs}")
 
     with open(CHEMIN_SORTIE / "folds_cv.json", "w") as fichier:
-        json.dump({"niveaux_manquants": NIVEAUX_MANQUANTS, "taux_observe_train": taux_observe,
+        json.dump({"modeles": DESCRIPTION_MODELES,
+                   "niveaux_manquants": NIVEAUX_MANQUANTS, "taux_observe_train": taux_observe,
                    "calibration_hors_fold": calibration,
                    "niveaux_incertitude": NIVEAUX_INCERTITUDE, "incertitude_test": incertitude},
                   fichier, indent=2)
