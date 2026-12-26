@@ -1,0 +1,130 @@
+{
+  "reference": "logistique",
+  "nb_bootstrap": 2000,
+  "niveaux": {
+    "9_biomarqueurs": {
+      "mlp": {
+        "auc": {
+          "ecart_moyen": 0.0004285120675230333,
+          "ic_bas": -0.0013910387329504835,
+          "ic_haut": 0.0022713453118277807,
+          "part_reference_meilleure": 0.326
+        },
+        "brier": {
+          "ecart_moyen": 0.0021439269850983766,
+          "ic_bas": 0.0013306250039989817,
+          "ic_haut": 0.0029505118120225645,
+          "part_reference_meilleure": 1.0
+        },
+        "ece": {
+          "ecart_moyen": 0.006707179103805945,
+          "ic_bas": 0.004277309618482647,
+          "ic_haut": 0.008760712872185848,
+          "part_reference_meilleure": 1.0
+        }
+      },
+      "ft_transformer": {
+        "auc": {
+          "ecart_moyen": -0.002258497920017203,
+          "ic_bas": -0.0040674692279429,
+          "ic_haut": -0.0004139269786246766,
+          "part_reference_meilleure": 0.9945
+        },
+        "brier": {
+          "ecart_moyen": 0.0030378917657574644,
+          "ic_bas": 0.0021624710543843803,
+          "ic_haut": 0.0038907448323205317,
+          "part_reference_meilleure": 1.0
+        },
+        "ece": {
+          "ecart_moyen": 0.0076297503631445026,
+          "ic_bas": 0.005489624710012523,
+          "ic_haut": 0.009347400781904108,
+          "part_reference_meilleure": 1.0
+        }
+      },
+      "tabpfn": {
+        "auc": {
+          "ecart_moyen": 0.0014051908308315758,
+          "ic_bas": -4.1921570344385924e-05,
+          "ic_haut": 0.0028759372598711305,
+          "part_reference_meilleure": 0.029
+        },
+        "brier": {
+          "ecart_moyen": 0.0018677233595798058,
+          "ic_bas": 0.0011691369190003102,
+          "ic_haut": 0.002586737219802249,
+          "part_reference_meilleure": 1.0
+        },
+        "ece": {
+          "ecart_moyen": 0.004179644082399186,
+          "ic_bas": 0.001724774364825378,
+          "ic_haut": 0.006547470938283339,
+          "part_reference_meilleure": 1.0
+        }
+      }
+    },
+    "2_biomarqueurs": {
+      "mlp": {
+        "auc": {
+          "ecart_moyen": 0.0003684772038263018,
+          "ic_bas": -0.0005410515197530718,
+          "ic_haut": 0.0012707748536506579,
+          "part_reference_meilleure": 0.221
+        },
+        "brier": {
+          "ecart_moyen": 0.0008182034605989699,
+          "ic_bas": 0.00033966711508739424,
+          "ic_haut": 0.0013061188739267257,
+          "part_reference_meilleure": 1.0
+        },
+        "ece": {
+          "ecart_moyen": -0.0005539874789686385,
+          "ic_bas": -0.001523312814757619,
+          "ic_haut": 0.00018952014738190208,
+          "part_reference_meilleure": 0.084
+        }
+      },
+      "ft_transformer": {
+        "auc": {
+          "ecart_moyen": -0.0011491197520808276,
+          "ic_bas": -0.0021629195692459773,
+          "ic_haut": -0.00021766510590060306,
+          "part_reference_meilleure": 0.99
+        },
+        "brier": {
+          "ecart_moyen": 0.0021515412824456054,
+          "ic_bas": 0.0014343948765249126,
+          "ic_haut": 0.0028912187623211477,
+          "part_reference_meilleure": 1.0
+        },
+        "ece": {
+          "ecart_moyen": -0.00037224768831689104,
+          "ic_bas": -0.0016349627320234974,
+          "ic_haut": 0.001781814244767359,
+          "part_reference_meilleure": 0.2335
+        }
+      },
+      "tabpfn": {
+        "auc": {
+          "ecart_moyen": 0.0004409979840143268,
+          "ic_bas": -0.0002258099135609759,
+          "ic_haut": 0.0010836709485687822,
+          "part_reference_meilleure": 0.0805
+        },
+        "brier": {
+          "ecart_moyen": -0.005026829393860999,
+          "ic_bas": -0.006307691240539785,
+          "ic_haut": -0.0037722528052956256,
+          "part_reference_meilleure": 0.0
+        },
+        "ece": {
+          "ecart_moyen": -0.027683983732148473,
+          "ic_bas": -0.034698708430601924,
+          "ic_haut": -0.019622662142601215,
+          "part_reference_meilleure": 0.0
+        }
+      }
+    }
+  }
+}
