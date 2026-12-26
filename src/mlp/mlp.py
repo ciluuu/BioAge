@@ -52,11 +52,13 @@ def standardiser(X_reference, X_a_transformer):
     return (X_a_transformer - moyennes) / ecarts_types, moyennes, ecarts_types
 
 
-def masquer_aleatoire(X, taux_max=7, graine=None):
+def masquer_aleatoire(X, taux_max=7, graine=None, cacher_masque=False):
     """Masque aleatoirement 0 a taux_max biomarqueurs par ligne.
 
     L'age (col 0) et le sexe (col 1) ne sont jamais masques.
     Renvoie une matrice (X_masque | masque) de forme (n, 2*NB_FEATURES).
+    cacher_masque=True met le masque a 1 partout : le modele ne sait plus quels
+    biomarqueurs manquent (test "moyenne seule", scripts/cross_validation/cv_sans_masque.py).
     """
     rng = np.random.default_rng(graine)
     X_masque = X.copy()
@@ -67,6 +69,8 @@ def masquer_aleatoire(X, taux_max=7, graine=None):
             idx = rng.choice(range(2, NB_FEATURES), size=k, replace=False)
             X_masque[i, idx] = 0.0
             masque[i, idx] = 0.0
+    if cacher_masque:
+        masque = np.ones_like(X)
     return np.concatenate([X_masque, masque], axis=1).astype(np.float32)
 
 
@@ -76,7 +80,7 @@ def ajouter_masque_complet(X):
     return np.concatenate([X, masque], axis=1).astype(np.float32)
 
 
-def preparer_validation(X_val_std, y_val, graine=42):
+def preparer_validation(X_val_std, y_val, graine=42, cacher_masque=False):
     """Validation de l'early stopping : version complete + 3 copies masquees.
 
     Les masques sont tires une fois (graine fixe) et restent les memes a chaque
@@ -85,6 +89,8 @@ def preparer_validation(X_val_std, y_val, graine=42):
     X_aug, masque_aug, y_aug = augmenter_avec_manquants(
         X_val_std, y_val, n_copies=3, taux_max=7, valeur_manquante=0.0, graine=graine,
     )
+    if cacher_masque:
+        masque_aug = np.ones_like(masque_aug)
     return np.concatenate([X_aug, masque_aug], axis=1).astype(np.float32), y_aug
 
 
@@ -126,27 +132,28 @@ def entrainer_avec_early_stopping(X_tr_std, y_tr, X_val_std, y_val,
                                    nb_epochs=100, patience=10,
                                    batch_size=128, lr=1e-3,
                                    weight_decay=1e-5, dropout=0.2,
-                                   couches=COUCHES_DEFAUT):
+                                   couches=COUCHES_DEFAUT, cacher_masque=False):
     """Boucle d'entrainement avec early stopping sur la perte de validation.
 
     La perte de validation est la log loss (entropie croisee), la meme perte que
     l'entrainement : elle tient compte du classement ET de la calibration. Elle est
     calculee sur la validation complete + 3 copies masquees (preparer_validation),
     car le modele doit rester juste quand des biomarqueurs manquent.
+    cacher_masque=True : le modele ne voit jamais quels biomarqueurs manquent.
 
     Renvoie un modele neuf avec les meilleurs poids restaures.
     """
     modele = construire_modele(dropout=dropout, couches=couches)
     optimiseur = torch.optim.Adam(modele.parameters(), lr=lr, weight_decay=weight_decay)
     loss_fn = nn.BCEWithLogitsLoss()
-    X_val_prepare, y_val_aug = preparer_validation(X_val_std, y_val)
+    X_val_prepare, y_val_aug = preparer_validation(X_val_std, y_val, cacher_masque=cacher_masque)
 
     meilleure_perte = np.inf
     meilleur_etat = None
     patience_restante = patience
 
     for epoch in range(nb_epochs):
-        X_tr_prepare = masquer_aleatoire(X_tr_std, graine=epoch)
+        X_tr_prepare = masquer_aleatoire(X_tr_std, graine=epoch, cacher_masque=cacher_masque)
         entrainer_une_epoch(modele, X_tr_prepare, y_tr, batch_size, optimiseur, loss_fn)
         probas_val = predire_probas(modele, X_val_prepare)
         perte_val = log_loss(y_val_aug, probas_val, labels=[0, 1])
