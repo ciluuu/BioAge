@@ -1,0 +1,13 @@
+{
+  "auc": 0.9035029899555056,
+  "brier": 0.06580881353807488,
+  "ece": 0.035395978272986246,
+  "mode": "jeton_appris",
+  "config": {
+    "dim": 16,
+    "nb_blocs": 1,
+    "dropout": 0.3
+  },
+  "epoch_arret": 8,
+  "parametres": 3841
+}
