@@ -1,4 +1,4 @@
-"""Prediction en lot des 4 modeles, avec biomarqueurs manquants.
+"""Prediction en lot des modeles, avec biomarqueurs manquants.
 
 Entrees communes :
     X : ndarray (n, 11) -> age, est_femme, 9 biomarqueurs (CRP deja en log1p).
@@ -10,6 +10,8 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from src.ft_transformer.ft_pytorch import predire_probas as predire_probas_ft_pytorch
+from src.ft_transformer.ft_pytorch import preparer_entrees as preparer_entrees_ft_pytorch
 from src.logistique.logistique import _charger_modele as charger_modele_logistique
 from src.mlp.mlp import predire_probas
 
@@ -66,6 +68,15 @@ def predire_lot_ft(modele, X, presents, moyennes_bio):
         c for c in preds.columns if c.endswith("_1_probability") or c == "1_probability"
     )
     return preds[colonne_proba].to_numpy()
+
+
+def predire_lot_ft_pytorch(donnees, X, presents):
+    """FT-Transformer ecrit en PyTorch. donnees = dict renvoye par
+    src.ft_transformer.ft_pytorch.charger_modele (le mode est dans le modele)."""
+    masque = construire_masque(presents)
+    entrees = preparer_entrees_ft_pytorch(X.astype(np.float32), masque,
+                                          donnees["moyennes"], donnees["ecarts_types"])
+    return predire_probas_ft_pytorch(donnees["modele"], *entrees)
 
 
 def predire_lot_tabpfn(modele, X, presents):
