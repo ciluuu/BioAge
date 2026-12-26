@@ -2,7 +2,7 @@
   "modeles": {
     "logistique": "logistique reglee (C retenu dans results/reglage/reglage_logistique.json)",
     "mlp": "MLP regle (results/reglage/reglage_mlp.json), early stopping sur la log loss",
-    "ft_transformer": "FT-Transformer PyTorch regle, jeton manquant appris (results/reglage/reglage_ft.json)",
+    "ft_transformer": "FT-Transformer PyTorch regle, token manquant appris (results/reglage/reglage_ft.json)",
     "tabpfn": "TabPFN, contexte de 5 000 lignes, NaN natifs"
   },
   "niveaux_manquants": [

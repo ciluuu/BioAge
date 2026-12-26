@@ -1,7 +1,7 @@
 """Entraine le FT-Transformer PyTorch final sur NHANES III et l'evalue sur NHANES IV.
 
 Configuration : celle retenue par le reglage des hyperparametres
-(results/reglage/reglage_ft.json), mode "jeton_appris".
+(results/reglage/reglage_ft.json), mode "token_appris".
 Meme recette que dans le reglage : 10 % des personnes pour l'early stopping, tirees
 avant l'augmentation ; jeu augmente x4 ; early stopping sur la log loss de la
 validation complete + 3 copies masquees.
@@ -26,7 +26,7 @@ from src.masquage.masquage import augmenter_avec_manquants
 CHEMIN_MODELE = Path("models/ft_pytorch.pt")
 CHEMIN_SORTIE = Path("results/ft_pytorch")
 CHEMIN_REGLAGE = Path("results/reglage/reglage_ft.json")
-MODE = "jeton_appris"
+MODE = "token_appris"
 
 
 def charger_config_retenue(chemin=CHEMIN_REGLAGE):

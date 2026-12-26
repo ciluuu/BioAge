@@ -50,7 +50,7 @@ MODELES_REUTILISES = ("tabpfn",)     # modele inchange : resultats relus, pas re
 DESCRIPTION_MODELES = {
     "logistique": "logistique reglee (C retenu dans results/reglage/reglage_logistique.json)",
     "mlp": "MLP regle (results/reglage/reglage_mlp.json), early stopping sur la log loss",
-    "ft_transformer": "FT-Transformer PyTorch regle, jeton manquant appris "
+    "ft_transformer": "FT-Transformer PyTorch regle, token manquant appris "
                       "(results/reglage/reglage_ft.json)",
     "tabpfn": "TabPFN, contexte de 5 000 lignes, NaN natifs",
 }

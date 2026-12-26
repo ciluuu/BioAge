@@ -1,16 +1,16 @@
 """FT-Transformer ecrit en PyTorch, avec trois representations des biomarqueurs manquants.
 
-Chaque variable devient un jeton, un vecteur de DIM_JETON nombres :
+Chaque variable devient un token, un vecteur de DIM_TOKEN nombres :
     - age et biomarqueurs (valeurs centrees-reduites) : x_j * W_j + b_j ;
     - sexe : un vecteur appris pour homme, un pour femme.
-Un jeton CLS est ajoute ; la prediction se fait a partir de sa sortie.
+Un token CLS est ajoute ; la prediction se fait a partir de sa sortie.
 
 Trois facons de representer un biomarqueur manquant (MODES) :
     "moyenne"            : la valeur vaut 0 (la moyenne du train), sans autre signal.
-                           Son jeton vaut alors b_j, comme une valeur egale a la moyenne ;
-    "moyenne_indicateur" : la valeur vaut 0, et 9 jetons en plus disent, pour chaque
+                           Son token vaut alors b_j, comme une valeur egale a la moyenne ;
+    "moyenne_indicateur" : la valeur vaut 0, et 9 tokens en plus disent, pour chaque
                            biomarqueur, s'il est present ou manquant (comme l'ancien FT) ;
-    "jeton_appris"       : le jeton du biomarqueur est remplace par un vecteur appris,
+    "token_appris"       : le token du biomarqueur est remplace par un vecteur appris,
                            propre a ce biomarqueur.
 Tout le reste (architecture, entrainement) est identique entre les trois modes.
 
@@ -24,8 +24,11 @@ from torch.utils.data import DataLoader, TensorDataset
 
 NB_FEATURES = 11
 NB_BIOMARQUEURS = 9
-MODES = ("moyenne", "moyenne_indicateur", "jeton_appris")
-DIM_JETON = 32
+MODES = ("moyenne", "moyenne_indicateur", "token_appris")
+# Les premiers modeles enregistres disaient "jeton" au lieu de "token" : on traduit
+# leurs noms au chargement, pour ne pas devoir les reentrainer.
+ANCIENS_NOMS_MODES = {"jeton_appris": "token_appris"}
+DIM_TOKEN = 32
 NB_TETES = 8
 NB_BLOCS = 3
 DROPOUT = 0.1
@@ -34,7 +37,7 @@ DROPOUT = 0.1
 class FTTransformer(nn.Module):
     """FT-Transformer pour nos 11 entrees. Classe imposee par PyTorch."""
 
-    def __init__(self, mode, dim=DIM_JETON, nb_tetes=NB_TETES, nb_blocs=NB_BLOCS,
+    def __init__(self, mode, dim=DIM_TOKEN, nb_tetes=NB_TETES, nb_blocs=NB_BLOCS,
                  dropout=DROPOUT):
         super().__init__()
         if mode not in MODES:
@@ -46,15 +49,15 @@ class FTTransformer(nn.Module):
         # age + 9 biomarqueurs : un vecteur poids W_j et un vecteur biais b_j par variable
         self.poids_num = nn.Parameter(torch.empty(1 + NB_BIOMARQUEURS, dim).uniform_(-borne, borne))
         self.biais_num = nn.Parameter(torch.empty(1 + NB_BIOMARQUEURS, dim).uniform_(-borne, borne))
-        self.jeton_sexe = nn.Embedding(2, dim)
-        self.jeton_cls = nn.Parameter(torch.empty(1, 1, dim).uniform_(-borne, borne))
+        self.token_sexe = nn.Embedding(2, dim)
+        self.token_cls = nn.Parameter(torch.empty(1, 1, dim).uniform_(-borne, borne))
 
         if mode == "moyenne_indicateur":
             # pour chaque biomarqueur : un vecteur "present" (indice 0) et un "manquant" (indice 1)
-            self.jetons_indicateur = nn.Parameter(
+            self.tokens_indicateur = nn.Parameter(
                 torch.empty(NB_BIOMARQUEURS, 2, dim).uniform_(-borne, borne))
-        if mode == "jeton_appris":
-            self.jetons_manquant = nn.Parameter(
+        if mode == "token_appris":
+            self.tokens_manquant = nn.Parameter(
                 torch.empty(NB_BIOMARQUEURS, dim).uniform_(-borne, borne))
 
         couche = nn.TransformerEncoderLayer(
@@ -77,25 +80,25 @@ class FTTransformer(nn.Module):
         masque_bio : torch.Tensor (n, 9)
             1 si le biomarqueur est present, 0 s'il manque.
         """
-        jetons_num = x_num.unsqueeze(-1) * self.poids_num + self.biais_num   # (n, 10, dim)
-        jetons_age = jetons_num[:, :1]
-        jetons_bio = jetons_num[:, 1:]
+        tokens_num = x_num.unsqueeze(-1) * self.poids_num + self.biais_num   # (n, 10, dim)
+        tokens_age = tokens_num[:, :1]
+        tokens_bio = tokens_num[:, 1:]
 
-        if self.mode == "jeton_appris":
+        if self.mode == "token_appris":
             present = masque_bio.unsqueeze(-1)
-            jetons_bio = present * jetons_bio + (1 - present) * self.jetons_manquant
+            tokens_bio = present * tokens_bio + (1 - present) * self.tokens_manquant
 
-        jetons = [
-            self.jeton_cls.expand(len(x_num), -1, -1),
-            jetons_age,
-            self.jeton_sexe(sexe).unsqueeze(1),
-            jetons_bio,
+        tokens = [
+            self.token_cls.expand(len(x_num), -1, -1),
+            tokens_age,
+            self.token_sexe(sexe).unsqueeze(1),
+            tokens_bio,
         ]
         if self.mode == "moyenne_indicateur":
             indices = (1 - masque_bio).long()                                 # 0 present, 1 manquant
-            jetons.append(self.jetons_indicateur[torch.arange(NB_BIOMARQUEURS), indices])
+            tokens.append(self.tokens_indicateur[torch.arange(NB_BIOMARQUEURS), indices])
 
-        sortie = self.encodeur(torch.cat(jetons, dim=1))
+        sortie = self.encodeur(torch.cat(tokens, dim=1))
         return self.tete(sortie[:, 0])
 
 
@@ -241,8 +244,11 @@ def sauvegarder_modele(modele, moyennes, ecarts_types, chemin):
 def charger_modele(chemin):
     """Charge un modele enregistre ; renvoie un dict {modele, moyennes, ecarts_types}."""
     contenu = torch.load(chemin, map_location="cpu", weights_only=False)
-    modele = construire_modele(contenu["mode"], **contenu.get("reglages", {}))
-    modele.load_state_dict(contenu["poids"])
+    mode = ANCIENS_NOMS_MODES.get(contenu["mode"], contenu["mode"])
+    poids = {cle.replace("jetons_", "tokens_").replace("jeton_", "token_"): valeur
+             for cle, valeur in contenu["poids"].items()}
+    modele = construire_modele(mode, **contenu.get("reglages", {}))
+    modele.load_state_dict(poids)
     modele.eval()
     return {"modele": modele, "moyennes": contenu["moyennes"],
             "ecarts_types": contenu["ecarts_types"]}

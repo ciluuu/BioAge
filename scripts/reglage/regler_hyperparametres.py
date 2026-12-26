@@ -1,4 +1,4 @@
-"""Reglage des hyperparametres de la logistique, du MLP et du FT-Transformer (jeton appris).
+"""Reglage des hyperparametres de la logistique, du MLP et du FT-Transformer (token appris).
 
 Meme procedure et meme regle de choix pour les trois modeles, fixees AVANT de lancer.
 
@@ -6,8 +6,8 @@ Grilles :
     Logistique : force de regularisation C {0.01, 0.1, 1, 10} (1 = valeur par defaut).
     MLP : largeur {32, 64} x couches cachees {1, 2} x dropout {0.1, 0.3}
           (2 couches = largeur puis largeur / 2, comme 64 -> 32)
-    FT  : dimension des jetons {16, 32} x blocs d'attention {1, 3} x dropout {0.1, 0.3}
-          (8 tetes d'attention, mode "jeton_appris")
+    FT  : dimension des tokens {16, 32} x blocs d'attention {1, 3} x dropout {0.1, 0.3}
+          (8 tetes d'attention, mode "token_appris")
 Recette de la logistique (comme scripts/cross_validation/cv_logistique.py) : tout le train
 du fold, centrage-reduction, jeu augmente x4, entrainement jusqu'a convergence.
 Fixe pour le MLP et le FT : Adam, lr 1e-3, weight decay 1e-5, lots de 128, 100 epochs au
@@ -132,7 +132,7 @@ def entrainer_fold(modele, config, X_tr, y_tr, nb_epochs):
     X_arret_aug, masque_arret_aug, y_arret_aug = augmenter_avec_manquants(
         X_arret, y_arret, n_copies=3, taux_max=7, valeur_manquante=0.0, graine=GRAINE)
     reseau, _ = ft_pytorch.entrainer_avec_early_stopping(
-        "jeton_appris",
+        "token_appris",
         ft_pytorch.preparer_entrees(X_aug, masque_aug, moyennes, ecarts_types), y_aug,
         ft_pytorch.preparer_entrees(X_arret_aug, masque_arret_aug, moyennes, ecarts_types),
         y_arret_aug, nb_epochs=nb_epochs, afficher=False, **config,
