@@ -1,0 +1,320 @@
+{
+  "modeles": {
+    "logistique": "logistique reglee (C retenu dans results/reglage/reglage_logistique.json)",
+    "mlp": "MLP regle (results/reglage/reglage_mlp.json), early stopping sur la log loss",
+    "ft_transformer": "FT-Transformer PyTorch regle, token manquant appris (results/reglage/reglage_ft.json)",
+    "tabpfn": "TabPFN, contexte de 5 000 lignes, NaN natifs"
+  },
+  "scenarios": {
+    "nfs_seule": [
+      "lymphocytes_pct",
+      "vgm_fL",
+      "idr_pct",
+      "leucocytes_1000_uL"
+    ],
+    "biochimie_seule": [
+      "albumine_g_L",
+      "creatinine_umol_L",
+      "glucose_mmol_L",
+      "pal_U_L"
+    ],
+    "nfs_creatinine_glucose": [
+      "lymphocytes_pct",
+      "vgm_fL",
+      "idr_pct",
+      "leucocytes_1000_uL",
+      "creatinine_umol_L",
+      "glucose_mmol_L"
+    ],
+    "sans_crp": [
+      "albumine_g_L",
+      "creatinine_umol_L",
+      "glucose_mmol_L",
+      "lymphocytes_pct",
+      "vgm_fL",
+      "idr_pct",
+      "pal_U_L",
+      "leucocytes_1000_uL"
+    ]
+  },
+  "taux_observe": {
+    "test": 0.10361054072553046,
+    "nhanes3": 0.13323972228722988
+  },
+  "test": {
+    "logistique": {
+      "complet": {
+        "auc": 0.9057543136248982,
+        "brier": 0.06278108612934392,
+        "ece": 0.02800884677628202,
+        "risque_moyen": 0.12971071898937225
+      },
+      "nfs_seule": {
+        "auc": 0.9007276132445993,
+        "brier": 0.0638575011460089,
+        "ece": 0.025406186619155165,
+        "risque_moyen": 0.12893503662412734,
+        "decalage_age_moyen": 2.321973321321407
+      },
+      "biochimie_seule": {
+        "auc": 0.897816947460786,
+        "brier": 0.06895569275717493,
+        "ece": 0.04646992434262556,
+        "risque_moyen": 0.150080465068156,
+        "decalage_age_moyen": 4.724809005577515
+      },
+      "nfs_creatinine_glucose": {
+        "auc": 0.9043623297527114,
+        "brier": 0.06396907668779528,
+        "ece": 0.031333478387397876,
+        "risque_moyen": 0.13494401911292833,
+        "decalage_age_moyen": 1.4851862894660064
+      },
+      "sans_crp": {
+        "auc": 0.905732481365536,
+        "brier": 0.06287730663107757,
+        "ece": 0.027783568607222305,
+        "risque_moyen": 0.13046027510261388,
+        "decalage_age_moyen": 0.37460685432449115
+      }
+    },
+    "mlp": {
+      "complet": {
+        "auc": 0.9061820919198018,
+        "brier": 0.06492116721016226,
+        "ece": 0.03426777536268133,
+        "risque_moyen": 0.13787831366062164
+      },
+      "nfs_seule": {
+        "auc": 0.9008306662377981,
+        "brier": 0.067014505303782,
+        "ece": 0.03806890787102262,
+        "risque_moyen": 0.14167945086956024,
+        "decalage_age_moyen": 2.931276948177724
+      },
+      "biochimie_seule": {
+        "auc": 0.898502377942892,
+        "brier": 0.06892352712864325,
+        "ece": 0.04282215918579395,
+        "risque_moyen": 0.14643269777297974,
+        "decalage_age_moyen": 3.4725010262850744
+      },
+      "nfs_creatinine_glucose": {
+        "auc": 0.9057058412801049,
+        "brier": 0.06686750201188695,
+        "ece": 0.042821169265435624,
+        "risque_moyen": 0.14643171429634094,
+        "decalage_age_moyen": 2.709134180656209
+      },
+      "sans_crp": {
+        "auc": 0.9061342107011646,
+        "brier": 0.06510266276283505,
+        "ece": 0.036067620379382374,
+        "risque_moyen": 0.13967816531658173,
+        "decalage_age_moyen": 1.027363312508651
+      }
+    },
+    "ft_transformer": {
+      "complet": {
+        "auc": 0.9035029899555056,
+        "brier": 0.06580881353807488,
+        "ece": 0.035395978272986246,
+        "risque_moyen": 0.13830578327178955
+      },
+      "nfs_seule": {
+        "auc": 0.8993380332854467,
+        "brier": 0.06890496568007198,
+        "ece": 0.039060441156228386,
+        "risque_moyen": 0.14267098903656006,
+        "decalage_age_moyen": 0.1631952604941004
+      },
+      "biochimie_seule": {
+        "auc": 0.8964763521557623,
+        "brier": 0.0692241733190188,
+        "ece": 0.04041365802754673,
+        "risque_moyen": 0.14158010482788086,
+        "decalage_age_moyen": 0.4498856446401079
+      },
+      "nfs_creatinine_glucose": {
+        "auc": 0.9035836983800071,
+        "brier": 0.0665461362578125,
+        "ece": 0.036248750055577254,
+        "risque_moyen": 0.13913168013095856,
+        "decalage_age_moyen": -0.40296330830983046
+      },
+      "sans_crp": {
+        "auc": 0.9035333344315145,
+        "brier": 0.06690341757482828,
+        "ece": 0.03759826569018591,
+        "risque_moyen": 0.14032946527004242,
+        "decalage_age_moyen": -0.27875915314823985
+      }
+    },
+    "tabpfn": {
+      "complet": {
+        "auc": 0.907169863726505,
+        "brier": 0.064641163288774,
+        "ece": 0.03239180723222421,
+        "risque_moyen": 0.13122689723968506
+      },
+      "nfs_seule": {
+        "auc": 0.9015886870118628,
+        "brier": 0.062261002310793075,
+        "ece": 0.01631212760876,
+        "risque_moyen": 0.10666684061288834,
+        "decalage_age_moyen": -0.7777377063117994
+      },
+      "biochimie_seule": {
+        "auc": 0.89919096109783,
+        "brier": 0.062173388146232134,
+        "ece": 0.009818179772250114,
+        "risque_moyen": 0.09782768040895462,
+        "decalage_age_moyen": -0.2998059447450445
+      },
+      "nfs_creatinine_glucose": {
+        "auc": 0.9062219338227175,
+        "brier": 0.06288947626159627,
+        "ece": 0.02428005083654048,
+        "risque_moyen": 0.12310780584812164,
+        "decalage_age_moyen": 0.309473032493051
+      },
+      "sans_crp": {
+        "auc": 0.907280995443836,
+        "brier": 0.0627689120927391,
+        "ece": 0.02546577610573964,
+        "risque_moyen": 0.1236066147685051,
+        "decalage_age_moyen": -0.19875758205163643
+      }
+    }
+  },
+  "nhanes3": {
+    "logistique": {
+      "complet": {
+        "auc": 0.9332935249727204,
+        "brier": 0.05818848831974277,
+        "ece": 0.008520398755389359,
+        "risque_moyen": 0.13307304680347443
+      },
+      "nfs_seule": {
+        "auc": 0.9294332346133766,
+        "brier": 0.06023135941991908,
+        "ece": 0.009226538953768387,
+        "risque_moyen": 0.13174574077129364
+      },
+      "biochimie_seule": {
+        "auc": 0.9283216075720475,
+        "brier": 0.06121381310579769,
+        "ece": 0.013121009971480049,
+        "risque_moyen": 0.13376498222351074
+      },
+      "nfs_creatinine_glucose": {
+        "auc": 0.9316884737934031,
+        "brier": 0.05858291215526762,
+        "ece": 0.011200034915784822,
+        "risque_moyen": 0.13059931993484497
+      },
+      "sans_crp": {
+        "auc": 0.9331672707827781,
+        "brier": 0.05817690686718553,
+        "ece": 0.009243600604466776,
+        "risque_moyen": 0.13154754042625427
+      }
+    },
+    "mlp": {
+      "complet": {
+        "auc": 0.9334570336335681,
+        "brier": 0.05752268011412821,
+        "ece": 0.006361122816110589,
+        "risque_moyen": 0.1333581656217575
+      },
+      "nfs_seule": {
+        "auc": 0.930212100715855,
+        "brier": 0.05980636260235714,
+        "ece": 0.007422738900719537,
+        "risque_moyen": 0.13510532677173615
+      },
+      "biochimie_seule": {
+        "auc": 0.9289853115158787,
+        "brier": 0.05985798321947075,
+        "ece": 0.006613774737019888,
+        "risque_moyen": 0.13251741230487823
+      },
+      "nfs_creatinine_glucose": {
+        "auc": 0.9325606605012186,
+        "brier": 0.05797558249628336,
+        "ece": 0.004504144116474751,
+        "risque_moyen": 0.13344335556030273
+      },
+      "sans_crp": {
+        "auc": 0.9332371426758763,
+        "brier": 0.05765995169294231,
+        "ece": 0.0060711392487803745,
+        "risque_moyen": 0.13322170078754425
+      }
+    },
+    "ft_transformer": {
+      "complet": {
+        "auc": 0.9340668582329853,
+        "brier": 0.0577135998840843,
+        "ece": 0.007454995159938854,
+        "risque_moyen": 0.13395799696445465
+      },
+      "nfs_seule": {
+        "auc": 0.9307237568862807,
+        "brier": 0.059898086268729896,
+        "ece": 0.006949653965974993,
+        "risque_moyen": 0.1341947615146637
+      },
+      "biochimie_seule": {
+        "auc": 0.9278804556195446,
+        "brier": 0.06036911999561891,
+        "ece": 0.00916015806711285,
+        "risque_moyen": 0.13283458352088928
+      },
+      "nfs_creatinine_glucose": {
+        "auc": 0.9332582728637591,
+        "brier": 0.05819430000700889,
+        "ece": 0.007559977523265889,
+        "risque_moyen": 0.13525719940662384
+      },
+      "sans_crp": {
+        "auc": 0.9336296056168991,
+        "brier": 0.057815682092908556,
+        "ece": 0.0075104981004071245,
+        "risque_moyen": 0.13500772416591644
+      }
+    },
+    "tabpfn": {
+      "complet": {
+        "auc": 0.9339800716508336,
+        "brier": 0.05792702325061754,
+        "ece": 0.010172163089878965,
+        "risque_moyen": 0.1292833834886551
+      },
+      "nfs_seule": {
+        "auc": 0.9269337599699181,
+        "brier": 0.06443412587037152,
+        "ece": 0.0333449120186278,
+        "risque_moyen": 0.09989481419324875
+      },
+      "biochimie_seule": {
+        "auc": 0.9256119376182051,
+        "brier": 0.0653842791609221,
+        "ece": 0.035197302240656606,
+        "risque_moyen": 0.09804241359233856
+      },
+      "nfs_creatinine_glucose": {
+        "auc": 0.9313262043627463,
+        "brier": 0.05953309128833965,
+        "ece": 0.019417579474331707,
+        "risque_moyen": 0.11382214725017548
+      },
+      "sans_crp": {
+        "auc": 0.9327479340367174,
+        "brier": 0.058251271328969005,
+        "ece": 0.011348858152530212,
+        "risque_moyen": 0.12189085781574249
+      }
+    }
+  }
+}
