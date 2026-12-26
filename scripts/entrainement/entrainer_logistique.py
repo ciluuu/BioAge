@@ -5,6 +5,9 @@ complete + 3 versions ou des biomarqueurs sont masques (0 a 7 par personne), ave
 un masque explicite concatene aux features. Il apprend ainsi a predire meme quand
 il manque des biomarqueurs.
 
+La force de regularisation C est celle retenue par le reglage des hyperparametres
+(results/reglage/reglage_logistique.json, scripts/reglage/regler_hyperparametres.py).
+
 On affiche aussi la baseline 'age seul' comme reference de performance.
 """
 import json
@@ -24,6 +27,7 @@ from src.masquage.masquage import augmenter_avec_manquants
 
 CHEMIN_MODELES = Path("models")
 CHEMIN_SORTIE = Path("results/logistique")
+CHEMIN_REGLAGE = Path("results/reglage/reglage_logistique.json")
 CHEMIN_MODELES.mkdir(exist_ok=True)
 CHEMIN_SORTIE.mkdir(parents=True, exist_ok=True)
 
@@ -49,14 +53,23 @@ def charger_donnees():
     return X_train, y_train, X_test, y_test
 
 
+def charger_config_retenue(chemin=CHEMIN_REGLAGE):
+    """Configuration retenue par le reglage des hyperparametres."""
+    with open(chemin) as fichier:
+        reglage = json.load(fichier)
+    return reglage["configurations"][reglage["choix"]["retenue"]]["config"]
+
+
 def ajouter_masque_complet(X_std):
     """Concatene un masque tout a 1 (donnees completes) -> (n, 22)."""
     masque = np.ones_like(X_std, dtype=np.float32)
     return np.concatenate([X_std, masque], axis=1)
 
 
-def entrainer_modele_masque(X_train, y_train):
+def entrainer_modele_masque(X_train, y_train, C=1.0):
     """Entraine la logistique sur un jeu augmente avec masquage.
+
+    C : force de regularisation (inverse) de LogisticRegression.
 
     Le scaler est ajuste sur le train COMPLET (pas sur les copies masquees)
     pour ne pas biaiser les statistiques de standardisation.
@@ -70,7 +83,7 @@ def entrainer_modele_masque(X_train, y_train):
     )
     X_features = np.concatenate([X_aug, masque_aug], axis=1)      # (4n, 22)
 
-    modele = LogisticRegression(max_iter=1000, random_state=GRAINE).fit(X_features, y_aug)
+    modele = LogisticRegression(C=C, max_iter=1000, random_state=GRAINE).fit(X_features, y_aug)
     return modele, scaler
 
 
@@ -91,7 +104,9 @@ def main():
     auc_age = baseline_age_seul(X_train, y_train, X_test, y_test)
     print(f"  Baseline age seul              : AUC = {auc_age:.4f}")
 
-    modele, scaler = entrainer_modele_masque(X_train, y_train)
+    config = charger_config_retenue()
+    print(f"  Configuration retenue par le reglage : {config}")
+    modele, scaler = entrainer_modele_masque(X_train, y_train, C=config["C"])
 
     # Evaluation sur le test COMPLET (masque tout a 1)
     X_test_std = scaler.transform(X_test).astype(np.float32)
@@ -100,6 +115,7 @@ def main():
         "auc": float(roc_auc_score(y_test, probas)),
         "brier": float(brier_score_loss(y_test, probas)),
         "ece": float(ece(y_test, probas, n_bins=10)),
+        "config": config,
     }
     print(f"  Modele masque (age+sexe+9 bios): "
           f"AUC={metriques['auc']:.4f}  Brier={metriques['brier']:.4f}  ECE={metriques['ece']:.4f}")
