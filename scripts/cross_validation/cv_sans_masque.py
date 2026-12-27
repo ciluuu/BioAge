@@ -20,7 +20,7 @@ from sklearn.model_selection import StratifiedKFold, train_test_split
 from sklearn.preprocessing import StandardScaler
 
 sys.path.insert(0, str(Path(__file__).parent.parent.parent))
-from scripts.analyse.analyser_fiabilite import (
+from scripts.analyse.fiabilite.analyser_fiabilite import (
     CHEMIN_TRAIN, GRAINE, NIVEAUX_MANQUANTS, calculer_metriques, charger, tirer_masques_fixes,
 )
 from src.masquage.masquage import augmenter_avec_manquants

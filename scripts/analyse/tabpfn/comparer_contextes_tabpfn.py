@@ -17,7 +17,7 @@ import pandas as pd
 from sklearn.metrics import brier_score_loss, roc_auc_score
 from sklearn.model_selection import train_test_split
 
-sys.path.insert(0, str(Path(__file__).parent.parent.parent))
+sys.path.insert(0, str(Path(__file__).parents[3]))
 from src.evaluation import ece
 BIOMARQUEURS = [
     "albumine_g_L", "creatinine_umol_L", "glucose_mmol_L",

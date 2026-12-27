@@ -2,7 +2,7 @@
 
 Avec un bilan partiel, un modele calibre donne le risque moyen des personnes
 semblables. Converti en age, ce risque moyen vieillit les bilans partiels, car
-l'age depend du logarithme du risque (voir scripts/analyse/diagnostic_decalage_age.py).
+l'age depend du logarithme du risque (voir scripts/analyse/bilans_partiels/diagnostic_decalage_age.py).
 
 Ici, on cherche plutot l'age qu'aurait donne le bilan complet :
     1. on cherche, dans une base de donneurs aux bilans complets (NHANES III),

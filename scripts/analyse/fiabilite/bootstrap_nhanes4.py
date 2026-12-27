@@ -17,11 +17,11 @@ from pathlib import Path
 import numpy as np
 from sklearn.metrics import roc_auc_score
 
-sys.path.insert(0, str(Path(__file__).parent.parent.parent))
+sys.path.insert(0, str(Path(__file__).parents[3]))
 from src.evaluation import ece
 
 CHEMIN_PROBAS = Path("results/fiabilite/probas_vs_manquants.npz")
-CHEMIN_SORTIE = Path("results/fiabilite/bootstrap_test.json")
+CHEMIN_SORTIE = Path("results/fiabilite/bootstrap_nhanes4.json")
 MODELES = ("logistique", "mlp", "ft_transformer", "tabpfn")
 REFERENCE = "logistique"
 NIVEAUX = {"9_biomarqueurs": 0, "2_biomarqueurs": 7}   # indice = nombre de manquants

@@ -14,7 +14,7 @@ import numpy as np
 from sklearn.model_selection import train_test_split
 
 sys.path.insert(0, str(Path(__file__).parent.parent.parent))
-from scripts.analyse.analyser_fiabilite import (
+from scripts.analyse.fiabilite.analyser_fiabilite import (
     CHEMIN_TEST, CHEMIN_TRAIN, GRAINE, calculer_metriques, charger,
 )
 from src.ft_transformer.ft_pytorch import (

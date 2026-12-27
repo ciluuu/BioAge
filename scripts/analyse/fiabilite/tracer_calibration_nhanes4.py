@@ -21,8 +21,8 @@ import matplotlib.pyplot as plt
 import numpy as np
 from sklearn.calibration import calibration_curve
 
-sys.path.insert(0, str(Path(__file__).parent.parent.parent))
-from scripts.analyse.analyser_fiabilite import CHEMIN_TEST, MODELES, NIVEAUX_MANQUANTS, charger
+sys.path.insert(0, str(Path(__file__).parents[3]))
+from scripts.analyse.fiabilite.analyser_fiabilite import CHEMIN_TEST, MODELES, NIVEAUX_MANQUANTS, charger
 
 DOSSIER = Path("results/fiabilite")
 NB_TRANCHES = 10
