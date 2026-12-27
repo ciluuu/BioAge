@@ -46,4 +46,5 @@ models/*
 lightning_logs/
 saved_models/
 # Probabilites predites (regenerables avec scripts/analyse/analyser_fiabilite.py)
-results/fiabilite/*.npzresults/bilans_partiels/predictions_imputation.npz
+results/fiabilite/*.npz
+results/bilans_partiels/predictions_imputation.npz
