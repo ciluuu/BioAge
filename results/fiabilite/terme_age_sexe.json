@@ -1,0 +1,171 @@
+{
+  "grille_C": [
+    0.01,
+    0.1,
+    1.0,
+    10.0
+  ],
+  "simple": {
+    "C": 10.0,
+    "hors_fold": {
+      "auc": 0.9334050776104951,
+      "brier": 0.05820054636662984,
+      "ece": 0.009320271369392891
+    },
+    "brier_par_fold": [
+      0.05965933523145198,
+      0.05233423112712493,
+      0.059748532306360944,
+      0.06349754221568474,
+      0.055762139935978
+    ],
+    "test": {
+      "auc": 0.9060393152489189,
+      "brier": 0.06262650694476535,
+      "ece": 0.02711227342466574
+    }
+  },
+  "age_x_sexe": {
+    "C": 10.0,
+    "hors_fold": {
+      "auc": 0.9334624610883111,
+      "brier": 0.05815068733299165,
+      "ece": 0.00890305678520543
+    },
+    "brier_par_fold": [
+      0.0596113005738665,
+      0.05223845914540685,
+      0.05968981809478994,
+      0.06346766857249178,
+      0.05574525212114425
+    ],
+    "test": {
+      "auc": 0.905614650218437,
+      "brier": 0.06269178986345825,
+      "ece": 0.027529867629586285
+    }
+  },
+  "gain_brier": {
+    "moyen": 4.9856461780255214e-05,
+    "erreur_type": 1.3557762339739073e-05,
+    "folds_gagnes": 5
+  },
+  "coefficient_age_x_sexe_par_fold": [
+    -0.3216106236414616,
+    -0.34405842095176614,
+    -0.3139195529651024,
+    -0.2735109185820957,
+    -0.2516455938525371
+  ],
+  "calibration_sexe_age": {
+    "nhanes3_hors_fold": {
+      "groupes": {
+        "homme 20-39": {
+          "taux_observe": 0.008172362555720654,
+          "biais_simple": -3.704362127386247,
+          "biais_age_x_sexe": -5.817979267275419
+        },
+        "homme 40-59": {
+          "taux_observe": 0.055487053020961775,
+          "biais_simple": 1.5932451994853807,
+          "biais_age_x_sexe": 0.7858122952300164
+        },
+        "homme 60-90": {
+          "taux_observe": 0.518946692357097,
+          "biais_simple": -0.14371733623875116,
+          "biais_age_x_sexe": 0.05223013722269343
+        },
+        "femme 20-39": {
+          "taux_observe": 0.00851063829787234,
+          "biais_simple": -6.207132274006895,
+          "biais_age_x_sexe": -4.351277832202939
+        },
+        "femme 40-59": {
+          "taux_observe": 0.050311203319502076,
+          "biais_simple": -1.7964069889614223,
+          "biais_age_x_sexe": -1.009470922716119
+        },
+        "femme 60-90": {
+          "taux_observe": 0.3832369942196532,
+          "biais_simple": 0.5510639871606742,
+          "biais_age_x_sexe": 0.3647070526983214
+        }
+      },
+      "simple": {
+        "biais_absolu_moyen": 2.934584055464628,
+        "ecart_sexe": -1.7325470038893418
+      },
+      "age_x_sexe": {
+        "biais_absolu_moyen": 2.645355898442679,
+        "ecart_sexe": -0.005368289132675841
+      },
+      "ecart_age_x_sexe_moins_simple": {
+        "biais_absolu_moyen": {
+          "ic_bas": -0.8696094403996338,
+          "ic_haut": 0.1657875853580869
+        },
+        "ecart_sexe": {
+          "ic_bas": 1.7094758030436967,
+          "ic_haut": 1.7453729051586777
+        }
+      }
+    },
+    "nhanes4_test": {
+      "groupes": {
+        "homme 20-39": {
+          "taux_observe": 0.006986027944111776,
+          "biais_simple": -3.5453781178848516,
+          "biais_age_x_sexe": -5.5558009690825685
+        },
+        "homme 40-59": {
+          "taux_observe": 0.054748603351955305,
+          "biais_simple": -0.7159144347204602,
+          "biais_age_x_sexe": -1.4720083962419892
+        },
+        "homme 60-90": {
+          "taux_observe": 0.3551236749116608,
+          "biais_simple": 3.067549544849868,
+          "biais_age_x_sexe": 3.3327754192015533
+        },
+        "femme 20-39": {
+          "taux_observe": 0.004754358161648178,
+          "biais_simple": -0.7900019270490048,
+          "biais_age_x_sexe": 1.1039018997154528
+        },
+        "femme 40-59": {
+          "taux_observe": 0.03189189189189189,
+          "biais_simple": 1.7129163381974024,
+          "biais_age_x_sexe": 2.5175515499246615
+        },
+        "femme 60-90": {
+          "taux_observe": 0.2332601536772777,
+          "biais_simple": 4.395643979308389,
+          "biais_age_x_sexe": 4.2115502863463945
+        }
+      },
+      "simple": {
+        "biais_absolu_moyen": 2.290113546661765,
+        "ecart_sexe": 2.17076713273741
+      },
+      "age_x_sexe": {
+        "biais_absolu_moyen": 2.955590025417901,
+        "ecart_sexe": 3.8426792273698376
+      },
+      "ecart_age_x_sexe_moins_simple": {
+        "biais_absolu_moyen": {
+          "ic_bas": -0.39468098216124026,
+          "ic_haut": 1.0141153368208677
+        },
+        "ecart_sexe": {
+          "ic_bas": 1.652259531296922,
+          "ic_haut": 1.6925460366259384
+        }
+      }
+    }
+  },
+  "decision": {
+    "brier_ok": true,
+    "calibration_amelioree": false,
+    "garder_terme": false
+  }
+}

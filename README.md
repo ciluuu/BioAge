@@ -137,6 +137,15 @@ python -m scripts.analyse.bilans_partiels.analyser_imputation --etude toutes   #
 Les étapes longues sont à lancer avec `systemd-inhibit` pour que l'ordinateur ne se mette pas
 en veille. Les tests unitaires : `python -m pytest`.
 
+### Fiabilité de l'âge biologique
+
+```bash
+# relisent les prédictions de l'étape 5 (folds_cv.npz, probas_vs_manquants.npz, predictions_imputation.npz)
+python -m scripts.analyse.fiabilite.calibration_sous_groupes
+python -m scripts.analyse.fiabilite.apport_age_civil
+python -m scripts.analyse.fiabilite.tester_terme_age_sexe
+python -m scripts.analyse.bilans_partiels.comparer_options_application
+```
 ## Contribuer
 
 1. Ouvrir une issue (Description, Pourquoi, Comportement attendu, Cas d'usage).

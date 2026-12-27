@@ -1,14 +1,21 @@
-streamlit>=1.37
-pytest>=8.0
+# Versions exactes utilisees pour produire les resultats (Python 3.12)
 
-pyreadr>=0.5
-pandas>=2.0
-numpy>=1.24
+# application et tests
+streamlit==1.65.0
+pytest==9.1.1
 
-scikit-learn>=1.3
+# donnees
+pyreadr==0.5.8
+pandas==2.3.3
+numpy==2.5.4
 
-matplotlib>=3.7
-seaborn>=0.12
+# modeles et analyses
+scikit-learn==1.6.1
+scipy==1.18.1
+torch==2.14.1
+tabpfn==2.2.1
 
-jupyter>=1.0
-torch>=2.1
+# figures et notebooks
+matplotlib==3.11.2
+seaborn==0.13.2
+jupyter==1.1.1

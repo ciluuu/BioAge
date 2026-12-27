@@ -1,0 +1,390 @@
+{
+  "reference": "logistique age + sexe",
+  "nb_bootstrap": 2000,
+  "nhanes3_hors_fold": {
+    "metriques": {
+      "age_sexe": {
+        "auc": 0.9234606631780604,
+        "brier": 0.06350286534252775,
+        "ece": 0.014431523698585838
+      },
+      "logistique": {
+        "auc": 0.9332935249727204,
+        "brier": 0.05818848831974277,
+        "ece": 0.008520398755389359,
+        "ecart_a_age_sexe": {
+          "auc": {
+            "ic_bas": 0.0075003165904480975,
+            "ic_haut": 0.012198788465277844
+          },
+          "brier": {
+            "ic_bas": -0.006401451318245581,
+            "ic_haut": -0.004233005109737415
+          },
+          "ece": {
+            "ic_bas": -0.008465080658540255,
+            "ic_haut": -0.0013093895702224235
+          }
+        }
+      },
+      "mlp": {
+        "auc": 0.9334570336335681,
+        "brier": 0.05752268011412821,
+        "ece": 0.006361122816110589,
+        "ecart_a_age_sexe": {
+          "auc": {
+            "ic_bas": 0.007329003065215989,
+            "ic_haut": 0.012688269446696489
+          },
+          "brier": {
+            "ic_bas": -0.007222371532223648,
+            "ic_haut": -0.004740140166236294
+          },
+          "ece": {
+            "ic_bas": -0.010259411824703359,
+            "ic_haut": -0.0015916654149650843
+          }
+        }
+      },
+      "ft_transformer": {
+        "auc": 0.9340668582329853,
+        "brier": 0.0577135998840843,
+        "ece": 0.007454995159938854,
+        "ecart_a_age_sexe": {
+          "auc": {
+            "ic_bas": 0.00813939143076145,
+            "ic_haut": 0.01297979428990045
+          },
+          "brier": {
+            "ic_bas": -0.006888796086170689,
+            "ic_haut": -0.004648697491176649
+          },
+          "ece": {
+            "ic_bas": -0.010199406638405224,
+            "ic_haut": -0.0006433344732871068
+          }
+        }
+      },
+      "tabpfn": {
+        "auc": 0.9339800716508336,
+        "brier": 0.05792702325061754,
+        "ece": 0.010172163089878965,
+        "ecart_a_age_sexe": {
+          "auc": {
+            "ic_bas": 0.007699612297576599,
+            "ic_haut": 0.013291893685811214
+          },
+          "brier": {
+            "ic_bas": -0.006786798013663539,
+            "ic_haut": -0.004352268015868602
+          },
+          "ece": {
+            "ic_bas": -0.008107548800025942,
+            "ic_haut": 0.0021468802665609264
+          }
+        }
+      }
+    },
+    "tiers": {
+      "logistique": {
+        "plus jeune que son age": {
+          "n": 4274,
+          "deces": 381,
+          "taux": 0.08914365933551709,
+          "acceleration_moyenne": -9.70804218955588
+        },
+        "milieu": {
+          "n": 4272,
+          "deces": 521,
+          "taux": 0.12195692883895132,
+          "acceleration_moyenne": -2.8794923239042993
+        },
+        "plus vieux que son age": {
+          "n": 4273,
+          "deces": 806,
+          "taux": 0.18862625789843201,
+          "acceleration_moyenne": 5.295776046208887
+        },
+        "rapport_plus_vieux_plus_jeune": 2.11598064634619
+      },
+      "mlp": {
+        "plus jeune que son age": {
+          "n": 4274,
+          "deces": 373,
+          "taux": 0.08727187646233037,
+          "acceleration_moyenne": -7.303827128920035
+        },
+        "milieu": {
+          "n": 4272,
+          "deces": 528,
+          "taux": 0.12359550561797752,
+          "acceleration_moyenne": -1.2889457617891529
+        },
+        "plus vieux que son age": {
+          "n": 4273,
+          "deces": 807,
+          "taux": 0.1888602855136906,
+          "acceleration_moyenne": 7.589653167849239
+        },
+        "rapport_plus_vieux_plus_jeune": 2.164045201837838
+      },
+      "ft_transformer": {
+        "plus jeune que son age": {
+          "n": 4274,
+          "deces": 383,
+          "taux": 0.08961160505381376,
+          "acceleration_moyenne": -4.415315992737182
+        },
+        "milieu": {
+          "n": 4272,
+          "deces": 502,
+          "taux": 0.11750936329588015,
+          "acceleration_moyenne": 0.384336257284815
+        },
+        "plus vieux que son age": {
+          "n": 4273,
+          "deces": 823,
+          "taux": 0.19260472735782821,
+          "acceleration_moyenne": 7.023818918961467
+        },
+        "rapport_plus_vieux_plus_jeune": 2.1493279496797855
+      },
+      "tabpfn": {
+        "plus jeune que son age": {
+          "n": 4273,
+          "deces": 374,
+          "taux": 0.0875263281067166,
+          "acceleration_moyenne": -10.084118224871904
+        },
+        "milieu": {
+          "n": 4273,
+          "deces": 511,
+          "taux": 0.11958811139714487,
+          "acceleration_moyenne": -2.415875680664295
+        },
+        "plus vieux que son age": {
+          "n": 4273,
+          "deces": 823,
+          "taux": 0.19260472735782821,
+          "acceleration_moyenne": 7.005446894867137
+        },
+        "rapport_plus_vieux_plus_jeune": 2.2005347593582885
+      }
+    },
+    "echelle": {
+      "logistique": {
+        "rapport": 0.8463634772257824,
+        "ic_bas": 0.7408493179935947,
+        "ic_haut": 0.9459633488446971
+      },
+      "mlp": {
+        "rapport": 0.8660922748190278,
+        "ic_bas": 0.7746473430297011,
+        "ic_haut": 0.9736305034640746
+      },
+      "ft_transformer": {
+        "rapport": 0.978573464925455,
+        "ic_bas": 0.8730119566206964,
+        "ic_haut": 1.0824886329546464
+      },
+      "tabpfn": {
+        "rapport": 0.8782641120380915,
+        "ic_bas": 0.7706471927872157,
+        "ic_haut": 1.0009047406670384
+      }
+    }
+  },
+  "nhanes4_test": {
+    "metriques": {
+      "age_sexe": {
+        "auc": 0.8908591955624238,
+        "brier": 0.07119321690906277,
+        "ece": 0.04558445644204545
+      },
+      "logistique": {
+        "auc": 0.9057543136248982,
+        "brier": 0.06278108612934392,
+        "ece": 0.02800884677628202,
+        "ecart_a_age_sexe": {
+          "auc": {
+            "ic_bas": 0.011215085856962164,
+            "ic_haut": 0.018754186331058447
+          },
+          "brier": {
+            "ic_bas": -0.00967341883764204,
+            "ic_haut": -0.00707546176428783
+          },
+          "ece": {
+            "ic_bas": -0.020686745014041743,
+            "ic_haut": -0.013221874471707012
+          }
+        }
+      },
+      "mlp": {
+        "auc": 0.9061820919198018,
+        "brier": 0.06492116721016226,
+        "ece": 0.03426777536268133,
+        "ecart_a_age_sexe": {
+          "auc": {
+            "ic_bas": 0.01123932166244597,
+            "ic_haut": 0.019424102023287364
+          },
+          "brier": {
+            "ic_bas": -0.007580233025844185,
+            "ic_haut": -0.00487911098653984
+          },
+          "ece": {
+            "ic_bas": -0.013009862440587668,
+            "ic_haut": -0.007226433759117243
+          }
+        }
+      },
+      "ft_transformer": {
+        "auc": 0.9035029899555056,
+        "brier": 0.06580881353807488,
+        "ece": 0.035395978272986246,
+        "ecart_a_age_sexe": {
+          "auc": {
+            "ic_bas": 0.009319659436640804,
+            "ic_haut": 0.01601042214138296
+          },
+          "brier": {
+            "ic_bas": -0.006572272431383246,
+            "ic_haut": -0.004154983779109958
+          },
+          "ece": {
+            "ic_bas": -0.012349088430304286,
+            "ic_haut": -0.006021396990679565
+          }
+        }
+      },
+      "tabpfn": {
+        "auc": 0.907169863726505,
+        "brier": 0.064641163288774,
+        "ece": 0.03239180723222421,
+        "ecart_a_age_sexe": {
+          "auc": {
+            "ic_bas": 0.01243392689912141,
+            "ic_haut": 0.020178549866837613
+          },
+          "brier": {
+            "ic_bas": -0.007862252235532082,
+            "ic_haut": -0.005144801191111457
+          },
+          "ece": {
+            "ic_bas": -0.017752179483244958,
+            "ic_haut": -0.008510553899715882
+          }
+        }
+      }
+    },
+    "tiers": {
+      "logistique": {
+        "plus jeune que son age": {
+          "n": 3897,
+          "deces": 235,
+          "taux": 0.0603027970233513,
+          "acceleration_moyenne": -11.289209026938014
+        },
+        "milieu": {
+          "n": 3896,
+          "deces": 355,
+          "taux": 0.09111909650924024,
+          "acceleration_moyenne": -4.146308723717147
+        },
+        "plus vieux que son age": {
+          "n": 3895,
+          "deces": 621,
+          "taux": 0.15943517329910142,
+          "acceleration_moyenne": 4.3396399137124355
+        },
+        "rapport_plus_vieux_plus_jeune": 2.6439100865812692
+      },
+      "mlp": {
+        "plus jeune que son age": {
+          "n": 3897,
+          "deces": 236,
+          "taux": 0.06055940467025917,
+          "acceleration_moyenne": -7.649088215137923
+        },
+        "milieu": {
+          "n": 3894,
+          "deces": 343,
+          "taux": 0.08808423215202876,
+          "acceleration_moyenne": -2.199239423732163
+        },
+        "plus vieux que son age": {
+          "n": 3897,
+          "deces": 632,
+          "taux": 0.1621760328457788,
+          "acceleration_moyenne": 6.806944114400705
+        },
+        "rapport_plus_vieux_plus_jeune": 2.6779661016949152
+      },
+      "ft_transformer": {
+        "plus jeune que son age": {
+          "n": 3896,
+          "deces": 234,
+          "taux": 0.060061601642710474,
+          "acceleration_moyenne": -5.268181231908384
+        },
+        "milieu": {
+          "n": 3897,
+          "deces": 381,
+          "taux": 0.09776751347190146,
+          "acceleration_moyenne": -0.6211619209266309
+        },
+        "plus vieux que son age": {
+          "n": 3895,
+          "deces": 596,
+          "taux": 0.15301668806161745,
+          "acceleration_moyenne": 6.119791340561385
+        },
+        "rapport_plus_vieux_plus_jeune": 2.5476624644788957
+      },
+      "tabpfn": {
+        "plus jeune que son age": {
+          "n": 3896,
+          "deces": 228,
+          "taux": 0.058521560574948665,
+          "acceleration_moyenne": -9.457422225621572
+        },
+        "milieu": {
+          "n": 3897,
+          "deces": 356,
+          "taux": 0.09135232229920452,
+          "acceleration_moyenne": -4.177648701201457
+        },
+        "plus vieux que son age": {
+          "n": 3895,
+          "deces": 627,
+          "taux": 0.16097560975609757,
+          "acceleration_moyenne": 3.9622549855299534
+        },
+        "rapport_plus_vieux_plus_jeune": 2.7507060333761233
+      }
+    },
+    "echelle": {
+      "logistique": {
+        "rapport": 1.001469425840921,
+        "ic_bas": 0.8458470848233055,
+        "ic_haut": 1.1582929026858575
+      },
+      "mlp": {
+        "rapport": 1.1131022490992706,
+        "ic_bas": 0.9645403538411663,
+        "ic_haut": 1.2651970994517698
+      },
+      "ft_transformer": {
+        "rapport": 1.1705451166823986,
+        "ic_bas": 0.9927589886489797,
+        "ic_haut": 1.3536851896163218
+      },
+      "tabpfn": {
+        "rapport": 1.1246963200120703,
+        "ic_bas": 0.965430824255746,
+        "ic_haut": 1.3100006891335194
+      }
+    }
+  }
+}
