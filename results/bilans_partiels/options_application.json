@@ -1,0 +1,1192 @@
+{
+  "reference": "logistique + imputation",
+  "nb_bootstrap": 2000,
+  "nhanes3_hors_fold": {
+    "nfs_seule": {
+      "logistique + imputation": {
+        "brier": 0.060220239980466245,
+        "ece": 0.01030959487100856,
+        "decalage_absolu": 2.7570815086364746,
+        "decalage_relatif": 0.29761040210723877
+      },
+      "logistique seule": {
+        "brier": 0.06023135941991908,
+        "ece": 0.00922653915835567,
+        "decalage_absolu": 3.872037887573242,
+        "decalage_relatif": 0.41796326637268066,
+        "ecart_a_la_reference": {
+          "brier": {
+            "ic_bas": -0.0003089601415837808,
+            "ic_haut": 0.0003269334047869869,
+            "part_reference_meilleure": 0.5235
+          },
+          "ece": {
+            "ic_bas": -0.0031716071550994193,
+            "ic_haut": 0.0028410615831212693,
+            "part_reference_meilleure": 0.413
+          },
+          "decalage_absolu": {
+            "ic_bas": 1.066757720708847,
+            "ic_haut": 1.1601524829864502,
+            "part_reference_meilleure": 1.0
+          },
+          "decalage_relatif": {
+            "ic_bas": 0.11515011191368103,
+            "ic_haut": 0.12523149996995925,
+            "part_reference_meilleure": 1.0
+          }
+        }
+      },
+      "MLP + imputation": {
+        "brier": 0.060100587774054394,
+        "ece": 0.006105543430207327,
+        "decalage_absolu": 2.9831464290618896,
+        "decalage_relatif": 0.37297821044921875,
+        "ecart_a_la_reference": {
+          "brier": {
+            "ic_bas": -0.0005214230129886218,
+            "ic_haut": 0.0002459315703843532,
+            "part_reference_meilleure": 0.26
+          },
+          "ece": {
+            "ic_bas": -0.006335305650434807,
+            "ic_haut": 0.000809538551339681,
+            "part_reference_meilleure": 0.0625
+          },
+          "decalage_absolu": {
+            "ic_bas": 0.19225364923477173,
+            "ic_haut": 0.2606510579586029,
+            "part_reference_meilleure": 1.0
+          },
+          "decalage_relatif": {
+            "ic_bas": 0.07116474136710167,
+            "ic_haut": 0.07967659160494804,
+            "part_reference_meilleure": 1.0
+          }
+        }
+      },
+      "MLP seul": {
+        "brier": 0.05980636260235714,
+        "ece": 0.007422742708832811,
+        "decalage_absolu": 5.641693592071533,
+        "decalage_relatif": 0.7053722739219666,
+        "ecart_a_la_reference": {
+          "brier": {
+            "ic_bas": -0.0008682112147340327,
+            "ic_haut": 5.26861882041655e-05,
+            "part_reference_meilleure": 0.0405
+          },
+          "ece": {
+            "ic_bas": -0.007147777149184506,
+            "ic_haut": 0.002844054181259073,
+            "part_reference_meilleure": 0.1975
+          },
+          "decalage_absolu": {
+            "ic_bas": 2.816617465019226,
+            "ic_haut": 2.951782578229904,
+            "part_reference_meilleure": 1.0
+          },
+          "decalage_relatif": {
+            "ic_bas": 0.39949316084384917,
+            "ic_haut": 0.4158665932714939,
+            "part_reference_meilleure": 1.0
+          }
+        }
+      },
+      "FT + imputation": {
+        "brier": 0.05983136534016623,
+        "ece": 0.0072867749727479544,
+        "decalage_absolu": 2.0727999210357666,
+        "decalage_relatif": 0.2941140830516815,
+        "ecart_a_la_reference": {
+          "brier": {
+            "ic_bas": -0.0008819598948752365,
+            "ic_haut": 0.00014519575046068194,
+            "part_reference_meilleure": 0.071
+          },
+          "ece": {
+            "ic_bas": -0.006391884078379864,
+            "ic_haut": 0.002284889704201553,
+            "part_reference_meilleure": 0.1615
+          },
+          "decalage_absolu": {
+            "ic_bas": -0.7316600203514099,
+            "ic_haut": -0.6353037416934967,
+            "part_reference_meilleure": 0.0
+          },
+          "decalage_relatif": {
+            "ic_bas": -0.009928207844495773,
+            "ic_haut": 0.0031715020537376342,
+            "part_reference_meilleure": 0.1685
+          }
+        }
+      },
+      "FT seul": {
+        "brier": 0.0598980862687299,
+        "ece": 0.006949655488755331,
+        "decalage_absolu": 2.3247597217559814,
+        "decalage_relatif": 0.3298652172088623,
+        "ecart_a_la_reference": {
+          "brier": {
+            "ic_bas": -0.0009528805320938502,
+            "ic_haut": 0.000313375374854215,
+            "part_reference_meilleure": 0.1715
+          },
+          "ece": {
+            "ic_bas": -0.007488899136997999,
+            "ic_haut": 0.0022555626473861083,
+            "part_reference_meilleure": 0.1675
+          },
+          "decalage_absolu": {
+            "ic_bas": -0.4853443384170532,
+            "ic_haut": -0.3770784854888916,
+            "part_reference_meilleure": 0.0
+          },
+          "decalage_relatif": {
+            "ic_bas": 0.025381980836391448,
+            "ic_haut": 0.039594905078411104,
+            "part_reference_meilleure": 1.0
+          }
+        }
+      }
+    },
+    "biochimie_seule": {
+      "logistique + imputation": {
+        "brier": 0.06045972763597274,
+        "ece": 0.012553233605938031,
+        "decalage_absolu": 3.909149408340454,
+        "decalage_relatif": 0.4219692349433899
+      },
+      "logistique seule": {
+        "brier": 0.06121381310579769,
+        "ece": 0.01312101145241299,
+        "decalage_absolu": 4.716823577880859,
+        "decalage_relatif": 0.5091528296470642,
+        "ecart_a_la_reference": {
+          "brier": {
+            "ic_bas": 0.0003661824335237563,
+            "ic_haut": 0.0011103483759632075,
+            "part_reference_meilleure": 0.9995
+          },
+          "ece": {
+            "ic_bas": -0.0019393703057444863,
+            "ic_haut": 0.0032315096060371033,
+            "part_reference_meilleure": 0.7165
+          },
+          "decalage_absolu": {
+            "ic_bas": 0.7581417024135589,
+            "ic_haut": 0.8600096106529236,
+            "part_reference_meilleure": 1.0
+          },
+          "decalage_relatif": {
+            "ic_bas": 0.08183685317635536,
+            "ic_haut": 0.09283290430903435,
+            "part_reference_meilleure": 1.0
+          }
+        }
+      },
+      "MLP + imputation": {
+        "brier": 0.05996301789043414,
+        "ece": 0.00862133763634626,
+        "decalage_absolu": 3.6150200366973877,
+        "decalage_relatif": 0.4519803822040558,
+        "ecart_a_la_reference": {
+          "brier": {
+            "ic_bas": -0.0009001860666076028,
+            "ic_haut": -7.913466122181274e-05,
+            "part_reference_meilleure": 0.0095
+          },
+          "ece": {
+            "ic_bas": -0.0057107686375287596,
+            "ic_haut": 0.0007144205240993797,
+            "part_reference_meilleure": 0.0605
+          },
+          "decalage_absolu": {
+            "ic_bas": -0.33926446437835694,
+            "ic_haut": -0.24811729192733767,
+            "part_reference_meilleure": 0.0
+          },
+          "decalage_relatif": {
+            "ic_bas": 0.02488565966486931,
+            "ic_haut": 0.035411653667688364,
+            "part_reference_meilleure": 1.0
+          }
+        }
+      },
+      "MLP seul": {
+        "brier": 0.05985798321947075,
+        "ece": 0.006613775890148207,
+        "decalage_absolu": 4.960097789764404,
+        "decalage_relatif": 0.6201533675193787,
+        "ecart_a_la_reference": {
+          "brier": {
+            "ic_bas": -0.0010713446517463367,
+            "ic_haut": -0.00014413679396106034,
+            "part_reference_meilleure": 0.0035
+          },
+          "ece": {
+            "ic_bas": -0.007950854109216145,
+            "ic_haut": -0.0019460598712510845,
+            "part_reference_meilleure": 0.003
+          },
+          "decalage_absolu": {
+            "ic_bas": 0.986620557308197,
+            "ic_haut": 1.1155460178852081,
+            "part_reference_meilleure": 1.0
+          },
+          "decalage_relatif": {
+            "ic_bas": 0.1905515745282173,
+            "ic_haut": 0.20582158640027046,
+            "part_reference_meilleure": 1.0
+          }
+        }
+      },
+      "FT + imputation": {
+        "brier": 0.06003105249266071,
+        "ece": 0.007104743457909251,
+        "decalage_absolu": 2.4044747352600098,
+        "decalage_relatif": 0.3411761522293091,
+        "ecart_a_la_reference": {
+          "brier": {
+            "ic_bas": -0.0009455683458830753,
+            "ic_haut": 0.00010549986224211792,
+            "part_reference_meilleure": 0.057
+          },
+          "ece": {
+            "ic_bas": -0.007606982490020493,
+            "ic_haut": 0.0011981163557914644,
+            "part_reference_meilleure": 0.0665
+          },
+          "decalage_absolu": {
+            "ic_bas": -1.5614748895168304,
+            "ic_haut": -1.4437380850315096,
+            "part_reference_meilleure": 0.0
+          },
+          "decalage_relatif": {
+            "ic_bas": -0.08793131485581399,
+            "ic_haut": -0.07324956580996514,
+            "part_reference_meilleure": 0.0
+          }
+        }
+      },
+      "FT seul": {
+        "brier": 0.06036911999561891,
+        "ece": 0.009160157195292045,
+        "decalage_absolu": 2.5522232055664062,
+        "decalage_relatif": 0.3621405065059662,
+        "ecart_a_la_reference": {
+          "brier": {
+            "ic_bas": -0.0007289214318976602,
+            "ic_haut": 0.0005628914512400758,
+            "part_reference_meilleure": 0.38
+          },
+          "ece": {
+            "ic_bas": -0.007133793059495435,
+            "ic_haut": 0.002289510403806056,
+            "part_reference_meilleure": 0.1345
+          },
+          "decalage_absolu": {
+            "ic_bas": -1.4154389798641205,
+            "ic_haut": -1.2899051308631897,
+            "part_reference_meilleure": 0.0
+          },
+          "decalage_relatif": {
+            "ic_bas": -0.06707132756710052,
+            "ic_haut": -0.051690299063920975,
+            "part_reference_meilleure": 0.0
+          }
+        }
+      }
+    },
+    "nfs_creatinine_glucose": {
+      "logistique + imputation": {
+        "brier": 0.05838592752630747,
+        "ece": 0.010140761634248754,
+        "decalage_absolu": 1.9946868419647217,
+        "decalage_relatif": 0.21531447768211365
+      },
+      "logistique seule": {
+        "brier": 0.05858291215526762,
+        "ece": 0.011200036805601719,
+        "decalage_absolu": 2.345133066177368,
+        "decalage_relatif": 0.2531430423259735,
+        "ecart_a_la_reference": {
+          "brier": {
+            "ic_bas": -2.45262682275588e-05,
+            "ic_haut": 0.0004080525093443839,
+            "part_reference_meilleure": 0.961
+          },
+          "ece": {
+            "ic_bas": -0.0012730646222036221,
+            "ic_haut": 0.002547249130560891,
+            "part_reference_meilleure": 0.7485
+          },
+          "decalage_absolu": {
+            "ic_bas": 0.3243720531463623,
+            "ic_haut": 0.3770466953516006,
+            "part_reference_meilleure": 1.0
+          },
+          "decalage_relatif": {
+            "ic_bas": 0.035014011710882184,
+            "ic_haut": 0.04069991409778595,
+            "part_reference_meilleure": 1.0
+          }
+        }
+      },
+      "MLP + imputation": {
+        "brier": 0.05798023554888527,
+        "ece": 0.008596320869273956,
+        "decalage_absolu": 2.3231940269470215,
+        "decalage_relatif": 0.290465384721756,
+        "ecart_a_la_reference": {
+          "brier": {
+            "ic_bas": -0.0008608228973176161,
+            "ic_haut": 4.369276416298801e-05,
+            "part_reference_meilleure": 0.037
+          },
+          "ece": {
+            "ic_bas": -0.0046606381331340185,
+            "ic_haut": 0.0026030962721962955,
+            "part_reference_meilleure": 0.251
+          },
+          "decalage_absolu": {
+            "ic_bas": 0.302940359711647,
+            "ic_haut": 0.3548034369945526,
+            "part_reference_meilleure": 1.0
+          },
+          "decalage_relatif": {
+            "ic_bas": 0.07191073782742023,
+            "ic_haut": 0.07854064144194126,
+            "part_reference_meilleure": 1.0
+          }
+        }
+      },
+      "MLP seul": {
+        "brier": 0.05797558249628337,
+        "ece": 0.004504142477451637,
+        "decalage_absolu": 3.8883416652679443,
+        "decalage_relatif": 0.48615336418151855,
+        "ecart_a_la_reference": {
+          "brier": {
+            "ic_bas": -0.0008786056812893576,
+            "ic_haut": 4.16373684917658e-05,
+            "part_reference_meilleure": 0.0405
+          },
+          "ece": {
+            "ic_bas": -0.007713384874060731,
+            "ic_haut": 0.0001346523611671087,
+            "part_reference_meilleure": 0.0275
+          },
+          "decalage_absolu": {
+            "ic_bas": 1.8448335200548172,
+            "ic_haut": 1.9408366799354553,
+            "part_reference_meilleure": 1.0
+          },
+          "decalage_relatif": {
+            "ic_bas": 0.26474292352795603,
+            "ic_haut": 0.27662876844406126,
+            "part_reference_meilleure": 1.0
+          }
+        }
+      },
+      "FT + imputation": {
+        "brier": 0.057930057945959935,
+        "ece": 0.007205176324771684,
+        "decalage_absolu": 1.3554151058197021,
+        "decalage_relatif": 0.19232279062271118,
+        "ecart_a_la_reference": {
+          "brier": {
+            "ic_bas": -0.0010361565059702868,
+            "ic_haut": 0.00016989831561059257,
+            "part_reference_meilleure": 0.0705
+          },
+          "ece": {
+            "ic_bas": -0.006846298375232707,
+            "ic_haut": 0.0022118289312755305,
+            "part_reference_meilleure": 0.1525
+          },
+          "decalage_absolu": {
+            "ic_bas": -0.6781665772199631,
+            "ic_haut": -0.6001686602830887,
+            "part_reference_meilleure": 0.0
+          },
+          "decalage_relatif": {
+            "ic_bas": -0.028227097913622858,
+            "ic_haut": -0.01777156218886376,
+            "part_reference_meilleure": 0.0
+          }
+        }
+      },
+      "FT seul": {
+        "brier": 0.058194300007008884,
+        "ece": 0.0075599800015618305,
+        "decalage_absolu": 1.56394362449646,
+        "decalage_relatif": 0.22191135585308075,
+        "ecart_a_la_reference": {
+          "brier": {
+            "ic_bas": -0.0008332952739352848,
+            "ic_haut": 0.0004767136741939511,
+            "part_reference_meilleure": 0.2735
+          },
+          "ece": {
+            "ic_bas": -0.00601978484206326,
+            "ic_haut": 0.0027500930681311204,
+            "part_reference_meilleure": 0.2065
+          },
+          "decalage_absolu": {
+            "ic_bas": -0.4741300970315933,
+            "ic_haut": -0.38851194381713866,
+            "part_reference_meilleure": 0.0
+          },
+          "decalage_relatif": {
+            "ic_bas": 0.0008099492639303208,
+            "ic_haut": 0.012372449040412898,
+            "part_reference_meilleure": 0.988
+          }
+        }
+      }
+    },
+    "sans_crp": {
+      "logistique + imputation": {
+        "brier": 0.05810983192535405,
+        "ece": 0.009156441353642162,
+        "decalage_absolu": 0.5281635522842407,
+        "decalage_relatif": 0.05701208487153053
+      },
+      "logistique seule": {
+        "brier": 0.05817690686718553,
+        "ece": 0.009243598248952265,
+        "decalage_absolu": 0.7389649748802185,
+        "decalage_relatif": 0.07976683229207993,
+        "ecart_a_la_reference": {
+          "brier": {
+            "ic_bas": -3.7662400509357734e-05,
+            "ic_haut": 0.00017282893600053268,
+            "part_reference_meilleure": 0.898
+          },
+          "ece": {
+            "ic_bas": -0.001647847103065701,
+            "ic_haut": 0.001837731965713107,
+            "part_reference_meilleure": 0.5175
+          },
+          "decalage_absolu": {
+            "ic_bas": 0.20112320333719252,
+            "ic_haut": 0.22061803489923476,
+            "part_reference_meilleure": 1.0
+          },
+          "decalage_relatif": {
+            "ic_bas": 0.021710038557648657,
+            "ic_haut": 0.023814396373927592,
+            "part_reference_meilleure": 1.0
+          }
+        }
+      },
+      "MLP + imputation": {
+        "brier": 0.057706209029645225,
+        "ece": 0.006842233441123183,
+        "decalage_absolu": 0.8878776431083679,
+        "decalage_relatif": 0.11100997775793076,
+        "ecart_a_la_reference": {
+          "brier": {
+            "ic_bas": -0.0008837978970416933,
+            "ic_haut": 9.941511717873352e-05,
+            "part_reference_meilleure": 0.06
+          },
+          "ece": {
+            "ic_bas": -0.00496709061831141,
+            "ic_haut": 0.002033377321091468,
+            "part_reference_meilleure": 0.192
+          },
+          "decalage_absolu": {
+            "ic_bas": 0.3438218876719475,
+            "ic_haut": 0.3750566765666008,
+            "part_reference_meilleure": 1.0
+          },
+          "decalage_relatif": {
+            "ic_bas": 0.05195685345679522,
+            "ic_haut": 0.05596253555268049,
+            "part_reference_meilleure": 1.0
+          }
+        }
+      },
+      "MLP seul": {
+        "brier": 0.05765995169294231,
+        "ece": 0.006071140239168809,
+        "decalage_absolu": 1.6662408113479614,
+        "decalage_relatif": 0.208327516913414,
+        "ecart_a_la_reference": {
+          "brier": {
+            "ic_bas": -0.0009032464617496284,
+            "ic_haut": 2.567911341065101e-05,
+            "part_reference_meilleure": 0.0355
+          },
+          "ece": {
+            "ic_bas": -0.0053435546116356565,
+            "ic_haut": 0.0015083418501157034,
+            "part_reference_meilleure": 0.12
+          },
+          "decalage_absolu": {
+            "ic_bas": 1.1161601662635803,
+            "ic_haut": 1.1595897018909453,
+            "part_reference_meilleure": 1.0
+          },
+          "decalage_relatif": {
+            "ic_bas": 0.1485938428901136,
+            "ic_haut": 0.153970808070153,
+            "part_reference_meilleure": 1.0
+          }
+        }
+      },
+      "FT + imputation": {
+        "brier": 0.05766485166717475,
+        "ece": 0.008289669081016564,
+        "decalage_absolu": 0.47843441367149353,
+        "decalage_relatif": 0.0678860992193222,
+        "ecart_a_la_reference": {
+          "brier": {
+            "ic_bas": -0.001059794780030282,
+            "ic_haut": 0.00018346084462698064,
+            "part_reference_meilleure": 0.0895
+          },
+          "ece": {
+            "ic_bas": -0.004260185209571314,
+            "ic_haut": 0.003999564404592026,
+            "part_reference_meilleure": 0.424
+          },
+          "decalage_absolu": {
+            "ic_bas": -0.06129828616976738,
+            "ic_haut": -0.03933306187391281,
+            "part_reference_meilleure": 0.0
+          },
+          "decalage_relatif": {
+            "ic_bas": 0.009280423913151026,
+            "ic_haut": 0.012421400658786295,
+            "part_reference_meilleure": 1.0
+          }
+        }
+      },
+      "FT seul": {
+        "brier": 0.05781568209290855,
+        "ece": 0.007510496800812913,
+        "decalage_absolu": 0.5715721249580383,
+        "decalage_relatif": 0.08110161125659943,
+        "ecart_a_la_reference": {
+          "brier": {
+            "ic_bas": -0.0009382512911990267,
+            "ic_haut": 0.0003763793913623216,
+            "part_reference_meilleure": 0.1955
+          },
+          "ece": {
+            "ic_bas": -0.004803489127551419,
+            "ic_haut": 0.0031710430906205078,
+            "part_reference_meilleure": 0.3295
+          },
+          "decalage_absolu": {
+            "ic_bas": 0.030487166345119478,
+            "ic_haut": 0.05593680888414381,
+            "part_reference_meilleure": 1.0
+          },
+          "decalage_relatif": {
+            "ic_bas": 0.022290438693016768,
+            "ic_haut": 0.025838838890194893,
+            "part_reference_meilleure": 1.0
+          }
+        }
+      }
+    }
+  },
+  "nhanes4_test": {
+    "nfs_seule": {
+      "logistique + imputation": {
+        "brier": 0.06557885425146315,
+        "ece": 0.032522472892559606,
+        "decalage_absolu": 3.13228440284729,
+        "decalage_relatif": 0.33614039421081543
+      },
+      "logistique seule": {
+        "brier": 0.06385750111535156,
+        "ece": 0.025406188739834686,
+        "decalage_absolu": 3.888082265853882,
+        "decalage_relatif": 0.4172486662864685,
+        "ecart_a_la_reference": {
+          "brier": {
+            "ic_bas": -0.0021349572663272366,
+            "ic_haut": -0.0013259876112254405,
+            "part_reference_meilleure": 0.0
+          },
+          "ece": {
+            "ic_bas": -0.008102371480270825,
+            "ic_haut": -0.006028974186587622,
+            "part_reference_meilleure": 0.0
+          },
+          "decalage_absolu": {
+            "ic_bas": 0.7172316014766693,
+            "ic_haut": 0.7953531086444855,
+            "part_reference_meilleure": 1.0
+          },
+          "decalage_relatif": {
+            "ic_bas": 0.0769695520401001,
+            "ic_haut": 0.08535315468907356,
+            "part_reference_meilleure": 1.0
+          }
+        }
+      },
+      "MLP + imputation": {
+        "brier": 0.06756442199736146,
+        "ece": 0.03904987880332213,
+        "decalage_absolu": 3.432875871658325,
+        "decalage_relatif": 0.4287029802799225,
+        "ecart_a_la_reference": {
+          "brier": {
+            "ic_bas": 0.0014417785842349476,
+            "ic_haut": 0.002531561292772555,
+            "part_reference_meilleure": 1.0
+          },
+          "ece": {
+            "ic_bas": 0.005229247180806519,
+            "ic_haut": 0.007121622157010613,
+            "part_reference_meilleure": 1.0
+          },
+          "decalage_absolu": {
+            "ic_bas": 0.2525016725063324,
+            "ic_haut": 0.3506357848644256,
+            "part_reference_meilleure": 1.0
+          },
+          "decalage_relatif": {
+            "ic_bas": 0.08687744289636612,
+            "ic_haut": 0.09837903827428818,
+            "part_reference_meilleure": 1.0
+          }
+        }
+      },
+      "MLP seul": {
+        "brier": 0.067014505303782,
+        "ece": 0.03806890787102262,
+        "decalage_absolu": 4.548878192901611,
+        "decalage_relatif": 0.5680711269378662,
+        "ecart_a_la_reference": {
+          "brier": {
+            "ic_bas": 0.0007396334653185742,
+            "ic_haut": 0.002119412243173125,
+            "part_reference_meilleure": 1.0
+          },
+          "ece": {
+            "ic_bas": 0.0034792638830383254,
+            "ic_haut": 0.00622829102769539,
+            "part_reference_meilleure": 1.0
+          },
+          "decalage_absolu": {
+            "ic_bas": 1.3551196038722992,
+            "ic_haut": 1.478304773569107,
+            "part_reference_meilleure": 1.0
+          },
+          "decalage_relatif": {
+            "ic_bas": 0.2245083585381508,
+            "ic_haut": 0.23932385146617888,
+            "part_reference_meilleure": 1.0
+          }
+        }
+      },
+      "FT + imputation": {
+        "brier": 0.06734293181184203,
+        "ece": 0.03658763008159671,
+        "decalage_absolu": 2.3011832237243652,
+        "decalage_relatif": 0.3314801752567291,
+        "ecart_a_la_reference": {
+          "brier": {
+            "ic_bas": 0.0010846074455027016,
+            "ic_haut": 0.0024093560403546078,
+            "part_reference_meilleure": 1.0
+          },
+          "ece": {
+            "ic_bas": 0.003350380445817142,
+            "ic_haut": 0.005356099018827885,
+            "part_reference_meilleure": 1.0
+          },
+          "decalage_absolu": {
+            "ic_bas": -0.8783752381801605,
+            "ic_haut": -0.7857924461364746,
+            "part_reference_meilleure": 0.0
+          },
+          "decalage_relatif": {
+            "ic_bas": -0.010928180068731308,
+            "ic_haut": 0.0013282760977745042,
+            "part_reference_meilleure": 0.065
+          }
+        }
+      },
+      "FT seul": {
+        "brier": 0.06890496568007198,
+        "ece": 0.039060441156228386,
+        "decalage_absolu": 2.452481269836426,
+        "decalage_relatif": 0.35327431559562683,
+        "ecart_a_la_reference": {
+          "brier": {
+            "ic_bas": 0.0024275415927775775,
+            "ic_haut": 0.004245297033561424,
+            "part_reference_meilleure": 1.0
+          },
+          "ece": {
+            "ic_bas": 0.005624576345784754,
+            "ic_haut": 0.008029691699664708,
+            "part_reference_meilleure": 1.0
+          },
+          "decalage_absolu": {
+            "ic_bas": -0.7344157099723816,
+            "ic_haut": -0.6292060554027558,
+            "part_reference_meilleure": 0.0
+          },
+          "decalage_relatif": {
+            "ic_bas": 0.010245930403470993,
+            "ic_haut": 0.023732162266969673,
+            "part_reference_meilleure": 1.0
+          }
+        }
+      }
+    },
+    "biochimie_seule": {
+      "logistique + imputation": {
+        "brier": 0.06538738894982457,
+        "ece": 0.03178340995707851,
+        "decalage_absolu": 4.106293678283691,
+        "decalage_relatif": 0.44066599011421204
+      },
+      "logistique seule": {
+        "brier": 0.06895569271348316,
+        "ece": 0.046469926164459385,
+        "decalage_absolu": 6.192439079284668,
+        "decalage_relatif": 0.6645402312278748,
+        "ecart_a_la_reference": {
+          "brier": {
+            "ic_bas": 0.0030936044214347276,
+            "ic_haut": 0.004042662439501098,
+            "part_reference_meilleure": 1.0
+          },
+          "ece": {
+            "ic_bas": 0.010680211445473337,
+            "ic_haut": 0.017785790730690854,
+            "part_reference_meilleure": 1.0
+          },
+          "decalage_absolu": {
+            "ic_bas": 2.011232852935791,
+            "ic_haut": 2.154943859577179,
+            "part_reference_meilleure": 1.0
+          },
+          "decalage_relatif": {
+            "ic_bas": 0.2158349871635437,
+            "ic_haut": 0.2312573440372944,
+            "part_reference_meilleure": 1.0
+          }
+        }
+      },
+      "MLP + imputation": {
+        "brier": 0.06684832600984734,
+        "ece": 0.03579991720081355,
+        "decalage_absolu": 4.096757888793945,
+        "decalage_relatif": 0.5116096138954163,
+        "ecart_a_la_reference": {
+          "brier": {
+            "ic_bas": 0.0009829912366744829,
+            "ic_haut": 0.00198159573761539,
+            "part_reference_meilleure": 1.0
+          },
+          "ece": {
+            "ic_bas": 0.0027245050417981087,
+            "ic_haut": 0.007069271588733082,
+            "part_reference_meilleure": 1.0
+          },
+          "decalage_absolu": {
+            "ic_bas": -0.06122380495071411,
+            "ic_haut": 0.04263533353805542,
+            "part_reference_meilleure": 0.3675
+          },
+          "decalage_relatif": {
+            "ic_bas": 0.06475411728024483,
+            "ic_haut": 0.07699640691280366,
+            "part_reference_meilleure": 1.0
+          }
+        }
+      },
+      "MLP seul": {
+        "brier": 0.06892352712864325,
+        "ece": 0.04282215918579395,
+        "decalage_absolu": 5.317939281463623,
+        "decalage_relatif": 0.6641126871109009,
+        "ecart_a_la_reference": {
+          "brier": {
+            "ic_bas": 0.002788146793199371,
+            "ic_haut": 0.004272051368172373,
+            "part_reference_meilleure": 1.0
+          },
+          "ece": {
+            "ic_bas": 0.007526174254812189,
+            "ic_haut": 0.014159545550584376,
+            "part_reference_meilleure": 1.0
+          },
+          "decalage_absolu": {
+            "ic_bas": 1.139507281780243,
+            "ic_haut": 1.2842540502548216,
+            "part_reference_meilleure": 1.0
+          },
+          "decalage_relatif": {
+            "ic_bas": 0.21483008787035943,
+            "ic_haut": 0.2318768411874771,
+            "part_reference_meilleure": 1.0
+          }
+        }
+      },
+      "FT + imputation": {
+        "brier": 0.06673279103605417,
+        "ece": 0.03450131048062723,
+        "decalage_absolu": 2.6008455753326416,
+        "decalage_relatif": 0.374645859003067,
+        "ecart_a_la_reference": {
+          "brier": {
+            "ic_bas": 0.000725491975444064,
+            "ic_haut": 0.002028040881486896,
+            "part_reference_meilleure": 1.0
+          },
+          "ece": {
+            "ic_bas": 0.0012230690647490941,
+            "ic_haut": 0.004108216161822133,
+            "part_reference_meilleure": 0.9995
+          },
+          "decalage_absolu": {
+            "ic_bas": -1.565673041343689,
+            "ic_haut": -1.4470076322555543,
+            "part_reference_meilleure": 0.0
+          },
+          "decalage_relatif": {
+            "ic_bas": -0.07329662591218948,
+            "ic_haut": -0.05873030349612236,
+            "part_reference_meilleure": 0.0
+          }
+        }
+      },
+      "FT seul": {
+        "brier": 0.0692241733190188,
+        "ece": 0.04041365802754673,
+        "decalage_absolu": 2.6655287742614746,
+        "decalage_relatif": 0.38396331667900085,
+        "ecart_a_la_reference": {
+          "brier": {
+            "ic_bas": 0.0029703058764877096,
+            "ic_haut": 0.004742660591677782,
+            "part_reference_meilleure": 1.0
+          },
+          "ece": {
+            "ic_bas": 0.006944934757364067,
+            "ic_haut": 0.010302142082101748,
+            "part_reference_meilleure": 1.0
+          },
+          "decalage_absolu": {
+            "ic_bas": -1.5022571742534638,
+            "ic_haut": -1.3792961716651917,
+            "part_reference_meilleure": 0.0
+          },
+          "decalage_relatif": {
+            "ic_bas": -0.06421131566166878,
+            "ic_haut": -0.049146814644336706,
+            "part_reference_meilleure": 0.0
+          }
+        }
+      }
+    },
+    "nfs_creatinine_glucose": {
+      "logistique + imputation": {
+        "brier": 0.06455924569044491,
+        "ece": 0.033610261815920736,
+        "decalage_absolu": 2.3815178871154785,
+        "decalage_relatif": 0.25557205080986023
+      },
+      "logistique seule": {
+        "brier": 0.06396907666703555,
+        "ece": 0.031333479571170865,
+        "decalage_absolu": 2.8819382190704346,
+        "decalage_relatif": 0.3092745542526245,
+        "ecart_a_la_reference": {
+          "brier": {
+            "ic_bas": -0.000800444731779083,
+            "ic_haut": -0.0003867462722251481,
+            "part_reference_meilleure": 0.0
+          },
+          "ece": {
+            "ic_bas": -0.003312605617920571,
+            "ic_haut": -0.001685462793971022,
+            "part_reference_meilleure": 0.0
+          },
+          "decalage_absolu": {
+            "ic_bas": 0.4741847574710846,
+            "ic_haut": 0.5263380110263824,
+            "part_reference_meilleure": 1.0
+          },
+          "decalage_relatif": {
+            "ic_bas": 0.05088704824447632,
+            "ic_haut": 0.05648384243249893,
+            "part_reference_meilleure": 1.0
+          }
+        }
+      },
+      "MLP + imputation": {
+        "brier": 0.06586203013884452,
+        "ece": 0.038634543171825624,
+        "decalage_absolu": 2.6840124130249023,
+        "decalage_relatif": 0.3351837396621704,
+        "ecart_a_la_reference": {
+          "brier": {
+            "ic_bas": 0.0007036716971820601,
+            "ic_haut": 0.001917962092667852,
+            "part_reference_meilleure": 1.0
+          },
+          "ece": {
+            "ic_bas": 0.0017421737432116193,
+            "ic_haut": 0.005708928718631623,
+            "part_reference_meilleure": 0.9995
+          },
+          "decalage_absolu": {
+            "ic_bas": 0.267811119556427,
+            "ic_haut": 0.33893768191337587,
+            "part_reference_meilleure": 1.0
+          },
+          "decalage_relatif": {
+            "ic_bas": 0.07536383494734764,
+            "ic_haut": 0.08402625396847725,
+            "part_reference_meilleure": 1.0
+          }
+        }
+      },
+      "MLP seul": {
+        "brier": 0.06686750201188695,
+        "ece": 0.042821169265435624,
+        "decalage_absolu": 3.8697245121002197,
+        "decalage_relatif": 0.48325735330581665,
+        "ecart_a_la_reference": {
+          "brier": {
+            "ic_bas": 0.0016139035553633901,
+            "ic_haut": 0.002993306592796615,
+            "part_reference_meilleure": 1.0
+          },
+          "ece": {
+            "ic_bas": 0.00500330555878712,
+            "ic_haut": 0.009947311658732376,
+            "part_reference_meilleure": 1.0
+          },
+          "decalage_absolu": {
+            "ic_bas": 1.4389037668704987,
+            "ic_haut": 1.5384033799171448,
+            "part_reference_meilleure": 1.0
+          },
+          "decalage_relatif": {
+            "ic_bas": 0.22149862796068193,
+            "ic_haut": 0.23397099524736403,
+            "part_reference_meilleure": 1.0
+          }
+        }
+      },
+      "FT + imputation": {
+        "brier": 0.0664814956531696,
+        "ece": 0.03745461701594604,
+        "decalage_absolu": 1.4727120399475098,
+        "decalage_relatif": 0.21214079856872559,
+        "ecart_a_la_reference": {
+          "brier": {
+            "ic_bas": 0.001156449961977617,
+            "ic_haut": 0.002638070729624312,
+            "part_reference_meilleure": 1.0
+          },
+          "ece": {
+            "ic_bas": 0.0018857042310749122,
+            "ic_haut": 0.0047542044304495846,
+            "part_reference_meilleure": 1.0
+          },
+          "decalage_absolu": {
+            "ic_bas": -0.9470806509256363,
+            "ic_haut": -0.8730665504932403,
+            "part_reference_meilleure": 0.0
+          },
+          "decalage_relatif": {
+            "ic_bas": -0.04826497957110405,
+            "ic_haut": -0.03880674690008164,
+            "part_reference_meilleure": 0.0
+          }
+        }
+      },
+      "FT seul": {
+        "brier": 0.0665461362578125,
+        "ece": 0.036248750055577254,
+        "decalage_absolu": 1.4819157123565674,
+        "decalage_relatif": 0.2134665697813034,
+        "ecart_a_la_reference": {
+          "brier": {
+            "ic_bas": 0.0011677138132451573,
+            "ic_haut": 0.002763799604449626,
+            "part_reference_meilleure": 1.0
+          },
+          "ece": {
+            "ic_bas": 0.0011122879294481161,
+            "ic_haut": 0.003795328430290713,
+            "part_reference_meilleure": 1.0
+          },
+          "decalage_absolu": {
+            "ic_bas": -0.945136621594429,
+            "ic_haut": -0.8550960391759872,
+            "part_reference_meilleure": 0.0
+          },
+          "decalage_relatif": {
+            "ic_bas": -0.047997993603348735,
+            "ic_haut": -0.03636798448860646,
+            "part_reference_meilleure": 0.0
+          }
+        }
+      }
+    },
+    "sans_crp": {
+      "logistique + imputation": {
+        "brier": 0.06271056256479635,
+        "ece": 0.02708442555708603,
+        "decalage_absolu": 1.0027862787246704,
+        "decalage_relatif": 0.10761378705501556
+      },
+      "logistique seule": {
+        "brier": 0.0628773066808015,
+        "ece": 0.027783571668848914,
+        "decalage_absolu": 1.1567586660385132,
+        "decalage_relatif": 0.12413729727268219,
+        "ecart_a_la_reference": {
+          "brier": {
+            "ic_bas": 9.858698159600671e-05,
+            "ic_haut": 0.00023761111355838512,
+            "part_reference_meilleure": 1.0
+          },
+          "ece": {
+            "ic_bas": 0.00010754633377355077,
+            "ic_haut": 0.0013409746483938581,
+            "part_reference_meilleure": 0.9865
+          },
+          "decalage_absolu": {
+            "ic_bas": 0.14634386003017424,
+            "ic_haut": 0.16161628365516661,
+            "part_reference_meilleure": 1.0
+          },
+          "decalage_relatif": {
+            "ic_bas": 0.0157048586755991,
+            "ic_haut": 0.017343811690807343,
+            "part_reference_meilleure": 1.0
+          }
+        }
+      },
+      "MLP + imputation": {
+        "brier": 0.06464669175127663,
+        "ece": 0.03365581332209337,
+        "decalage_absolu": 1.4435371160507202,
+        "decalage_relatif": 0.1802712082862854,
+        "ecart_a_la_reference": {
+          "brier": {
+            "ic_bas": 0.001256082980554953,
+            "ic_haut": 0.002613067301114673,
+            "part_reference_meilleure": 1.0
+          },
+          "ece": {
+            "ic_bas": 0.005106088281313497,
+            "ic_haut": 0.00860656694026854,
+            "part_reference_meilleure": 1.0
+          },
+          "decalage_absolu": {
+            "ic_bas": 0.41835020631551745,
+            "ic_haut": 0.46196759641170504,
+            "part_reference_meilleure": 1.0
+          },
+          "decalage_relatif": {
+            "ic_bas": 0.06986885182559491,
+            "ic_haut": 0.0752781730145216,
+            "part_reference_meilleure": 1.0
+          }
+        }
+      },
+      "MLP seul": {
+        "brier": 0.06510266276283505,
+        "ece": 0.036067620379382374,
+        "decalage_absolu": 1.840657353401184,
+        "decalage_relatif": 0.2298642098903656,
+        "ecart_a_la_reference": {
+          "brier": {
+            "ic_bas": 0.001694029079205025,
+            "ic_haut": 0.0030956027873700115,
+            "part_reference_meilleure": 1.0
+          },
+          "ece": {
+            "ic_bas": 0.006084500659060518,
+            "ic_haut": 0.010748392705309006,
+            "part_reference_meilleure": 1.0
+          },
+          "decalage_absolu": {
+            "ic_bas": 0.8086457848548889,
+            "ic_haut": 0.8669294029474258,
+            "part_reference_meilleure": 1.0
+          },
+          "decalage_relatif": {
+            "ic_bas": 0.1185517756268382,
+            "ic_haut": 0.1258621897548437,
+            "part_reference_meilleure": 1.0
+          }
+        }
+      },
+      "FT + imputation": {
+        "brier": 0.06552663433609351,
+        "ece": 0.03332133514457303,
+        "decalage_absolu": 0.5932827591896057,
+        "decalage_relatif": 0.08546102046966553,
+        "ecart_a_la_reference": {
+          "brier": {
+            "ic_bas": 0.0020127625011604902,
+            "ic_haut": 0.003707768343956317,
+            "part_reference_meilleure": 1.0
+          },
+          "ece": {
+            "ic_bas": 0.004659580101254593,
+            "ic_haut": 0.007874681535223143,
+            "part_reference_meilleure": 1.0
+          },
+          "decalage_absolu": {
+            "ic_bas": -0.42482649385929105,
+            "ic_haut": -0.39418446272611624,
+            "part_reference_meilleure": 0.0
+          },
+          "decalage_relatif": {
+            "ic_bas": -0.024331345595419406,
+            "ic_haut": -0.019967321306467056,
+            "part_reference_meilleure": 0.0
+          }
+        }
+      },
+      "FT seul": {
+        "brier": 0.06690341757482828,
+        "ece": 0.03759826569018591,
+        "decalage_absolu": 0.7604762315750122,
+        "decalage_relatif": 0.10954485833644867,
+        "ecart_a_la_reference": {
+          "brier": {
+            "ic_bas": 0.003264453581528189,
+            "ic_haut": 0.005158591741170514,
+            "part_reference_meilleure": 1.0
+          },
+          "ece": {
+            "ic_bas": 0.008863726222807476,
+            "ic_haut": 0.012169260266733376,
+            "part_reference_meilleure": 1.0
+          },
+          "decalage_absolu": {
+            "ic_bas": -0.2607172504067421,
+            "ic_haut": -0.22414942383766176,
+            "part_reference_meilleure": 0.0
+          },
+          "decalage_relatif": {
+            "ic_bas": -0.0006381457671523094,
+            "ic_haut": 0.004428864642977715,
+            "part_reference_meilleure": 0.9325
+          }
+        }
+      }
+    }
+  }
+}
