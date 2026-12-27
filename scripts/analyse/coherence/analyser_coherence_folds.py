@@ -13,7 +13,7 @@ Memes profils et memes paliers que analyser_coherence.py.
 
 Modeles de fold : configuration retenue par le reglage (models/reglage/) pour la
 logistique, le MLP et le FT-Transformer ; contexte de chaque fold (models/cv_folds/)
-pour TabPFN. Resultats dans results/fiabilite/coherence_folds.json.
+pour TabPFN. Resultats dans results/coherence/coherence_folds.json.
 """
 import json
 import sys
@@ -22,17 +22,17 @@ from pathlib import Path
 import numpy as np
 from tabpfn import TabPFNClassifier
 
-sys.path.insert(0, str(Path(__file__).parent.parent.parent))
-from scripts.analyse.analyser_coherence import (
+sys.path.insert(0, str(Path(__file__).parents[3]))
+from scripts.analyse.coherence.analyser_coherence import (
     SEXES, mesurer_effet_biomarqueurs, tester_profils,
 )
-from scripts.analyse.analyser_fiabilite import MODELES
-from scripts.analyse.analyser_folds_cv import NOMBRE_FOLDS, charger_predicteurs_fold
+from scripts.analyse.fiabilite.analyser_fiabilite import MODELES
+from scripts.analyse.fiabilite.analyser_folds_cv import NOMBRE_FOLDS, charger_predicteurs_fold
 from src.prediction.prediction_lot import BIOMARQUEURS, predire_lot_tabpfn
 
 DOSSIER_TABPFN = Path("models/cv_folds")
-CHEMIN_SORTIE = Path("results/fiabilite/coherence_folds.json")
-CHEMIN_FINAL = Path("results/fiabilite/coherence.json")
+CHEMIN_SORTIE = Path("results/coherence/coherence_folds.json")
+CHEMIN_FINAL = Path("results/coherence/coherence.json")
 TOLERANCE = 0.1      # un creux de moins de 0,1 an entre deux paliers est tolere
 
 

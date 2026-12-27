@@ -29,9 +29,9 @@ Trois etudes, une seule commande (option --etude) :
         l'evaluation se fait sur la moitie B. Les modeles ne changent pas. Mesure
         la part du decalage due a la population des voisins.
 
-    python -m scripts.analyse.analyser_imputation                    # principale
-    python -m scripts.analyse.analyser_imputation --etude donneurs
-    systemd-inhibit python -m scripts.analyse.analyser_imputation --etude tabpfn
+    python -m scripts.analyse.bilans_partiels.analyser_imputation                    # principale
+    python -m scripts.analyse.bilans_partiels.analyser_imputation --etude donneurs
+    systemd-inhibit python -m scripts.analyse.bilans_partiels.analyser_imputation --etude tabpfn
 """
 import argparse
 import json
@@ -42,13 +42,13 @@ from pathlib import Path
 import numpy as np
 from sklearn.model_selection import StratifiedKFold
 
-sys.path.insert(0, str(Path(__file__).parent.parent.parent))
-from scripts.analyse.analyser_fiabilite import (
+sys.path.insert(0, str(Path(__file__).parents[3]))
+from scripts.analyse.fiabilite.analyser_fiabilite import (
     CHEMIN_TEST, CHEMIN_TRAIN, GRAINE, MODELES, calculer_metriques, charger,
     charger_predicteurs_finaux, tirer_masques_fixes,
 )
-from scripts.analyse.analyser_folds_cv import NOMBRE_FOLDS, charger_predicteurs_fold
-from scripts.analyse.analyser_scenarios import SCENARIOS, presents_scenario
+from scripts.analyse.fiabilite.analyser_folds_cv import NOMBRE_FOLDS, charger_predicteurs_fold
+from scripts.analyse.bilans_partiels.analyser_scenarios import SCENARIOS, presents_scenario
 from src.prediction.imputation import (
     NB_VOISINS, ages_depuis_risques, predire_age_impute, preparer_donneurs,
 )
@@ -59,7 +59,7 @@ NIVEAUX_HASARD = range(1, 8)
 TRANCHES_AGE = ((20, 40), (40, 60), (60, 91))
 TAILLE_ECHANTILLON = 2000      # etude tabpfn
 TAILLE_MORCEAU = 2000          # TabPFN predit par morceaux pour limiter la memoire
-DOSSIER = Path("results/fiabilite")
+DOSSIER = Path("results/bilans_partiels")
 SORTIES = {"principale": DOSSIER / "imputation.json",
            "tabpfn": DOSSIER / "imputation_tabpfn.json",
            "donneurs": DOSSIER / "imputation_donneurs.json"}
@@ -199,7 +199,7 @@ def etude_principale():
 
 
 def etude_tabpfn(taille):
-    from scripts.analyse.analyser_coherence_folds import charger_tabpfn_fold   # importe TabPFN
+    from scripts.analyse.coherence.analyser_coherence_folds import charger_tabpfn_fold   # importe TabPFN
     debut = time.time()
     X3, y3 = charger(CHEMIN_TRAIN)
     sorties3, idx = hors_fold_nhanes3(

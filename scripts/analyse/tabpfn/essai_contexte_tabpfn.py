@@ -17,7 +17,7 @@ import pandas as pd
 from sklearn.metrics import brier_score_loss, roc_auc_score
 from tabpfn import TabPFNClassifier
 
-sys.path.insert(0, str(Path(__file__).parent.parent.parent))
+sys.path.insert(0, str(Path(__file__).parents[3]))
 from src.evaluation import ece
 
 TAILLE_CONTEXTE = 12819  # 12819 = tout le train, au-dela du domaine valide par l'article

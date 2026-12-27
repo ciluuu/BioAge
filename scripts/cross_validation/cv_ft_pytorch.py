@@ -10,7 +10,7 @@ Pour chaque mode et chaque fold (memes folds que les autres modeles, graine 42) 
     4. entrainement, early stopping sur la perte de validation (log loss, patience 10),
        calculee sur la validation complete + 3 copies masquees, comme le MLP ;
     5. evaluation sur le fold de validation, de 0 a 7 biomarqueurs masques, avec les
-       memes masques que scripts/analyse/analyser_folds_cv.py.
+       memes masques que scripts/analyse/fiabilite/analyser_folds_cv.py.
 
 Critere de choix entre les modes, fixe avant de lancer :
     Brier moyen sur les 8 niveaux de masquage (0 a 7 biomarqueurs manquants), calcule
@@ -33,7 +33,7 @@ import numpy as np
 from sklearn.model_selection import StratifiedKFold, train_test_split
 
 sys.path.insert(0, str(Path(__file__).parent.parent.parent))
-from scripts.analyse.analyser_fiabilite import (
+from scripts.analyse.fiabilite.analyser_fiabilite import (
     CHEMIN_TRAIN, GRAINE, NIVEAUX_MANQUANTS, calculer_metriques, charger, tirer_masques_fixes,
 )
 from src.ft_transformer.ft_pytorch import (

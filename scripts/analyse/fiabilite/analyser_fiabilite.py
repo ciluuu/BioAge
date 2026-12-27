@@ -25,7 +25,7 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import brier_score_loss, roc_auc_score
 from sklearn.preprocessing import StandardScaler
 
-sys.path.insert(0, str(Path(__file__).parent.parent.parent))
+sys.path.insert(0, str(Path(__file__).parents[3]))
 from src.conversion.conversion import risque_vers_age_biologique
 from src.evaluation import ece
 from src.ft_transformer.ft_pytorch import charger_modele as charger_modele_ft_pytorch
@@ -269,7 +269,7 @@ def main():
               f"median {valeurs['ecart_median_ans']:+5.1f} ans")
 
     # 'resultats' garde le format de la premiere version (AUC, tout le test),
-    # pour que scripts/analyse/tracer_auc_vs_manquants.py marche toujours
+    # pour que scripts/analyse/fiabilite/tracer_auc_vs_manquants.py marche toujours
     sortie = {
         "modeles": DESCRIPTION_MODELES,
         "niveaux_manquants": NIVEAUX_MANQUANTS,

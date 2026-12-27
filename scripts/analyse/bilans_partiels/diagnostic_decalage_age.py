@@ -21,17 +21,17 @@ from pathlib import Path
 import numpy as np
 from sklearn.model_selection import StratifiedKFold
 
-sys.path.insert(0, str(Path(__file__).parent.parent.parent))
-from scripts.analyse.analyser_fiabilite import (
+sys.path.insert(0, str(Path(__file__).parents[3]))
+from scripts.analyse.fiabilite.analyser_fiabilite import (
     CHEMIN_TEST, CHEMIN_TRAIN, GRAINE, ages_depuis_risques, charger,
     charger_predicteurs_finaux,
 )
-from scripts.analyse.analyser_folds_cv import NOMBRE_FOLDS, charger_predicteurs_fold
-from scripts.analyse.analyser_scenarios import SCENARIOS, presents_scenario
+from scripts.analyse.fiabilite.analyser_folds_cv import NOMBRE_FOLDS, charger_predicteurs_fold
+from scripts.analyse.bilans_partiels.analyser_scenarios import SCENARIOS, presents_scenario
 
 MODELES_ETUDIES = ("logistique", "mlp", "ft_transformer")
 TRANCHES_AGE = ((20, 40), (40, 60), (60, 91))
-CHEMIN_SORTIE = Path("results/fiabilite/diagnostic_decalage_age.json")
+CHEMIN_SORTIE = Path("results/bilans_partiels/diagnostic_decalage_age.json")
 
 
 def predire_scenarios(predicteurs, X):

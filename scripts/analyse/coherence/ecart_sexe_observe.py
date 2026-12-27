@@ -14,7 +14,7 @@ from pathlib import Path
 
 import numpy as np
 
-from scripts.analyse.analyser_fiabilite import charger
+from scripts.analyse.fiabilite.analyser_fiabilite import charger
 
 CHEMINS = {
     "nhanes3": Path("data/processed/train.csv"),
@@ -25,7 +25,7 @@ TRANCHES = [(20, 30), (30, 40), (40, 50), (50, 60), (60, 70), (70, 80), (80, 91)
 MIN_DECES = 10  # en dessous, le taux observé est trop instable
 N_BOOTSTRAP = 1000
 GRAINE = 42
-SORTIE = Path("results/fiabilite/ecart_sexe_observe.json")
+SORTIE = Path("results/coherence/ecart_sexe_observe.json")
 
 
 def age_depuis_risque(risque):

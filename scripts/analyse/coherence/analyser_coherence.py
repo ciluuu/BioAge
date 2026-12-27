@@ -17,9 +17,9 @@ PhenoAge) : a valeurs egales, l'ecart homme/femme reflete la difference de
 mortalite entre les sexes.
 
 Les 4 modeles sont les versions finales, chargees par charger_predicteurs_finaux
-(scripts/analyse/analyser_fiabilite.py).
+(scripts/analyse/fiabilite/analyser_fiabilite.py).
 
-Resultats dans results/fiabilite/coherence.json, sensibilite_masquage.png
+Resultats dans results/coherence/coherence.json, sensibilite_masquage.png
 et effet_biomarqueurs.png.
 """
 import json
@@ -29,13 +29,13 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 import numpy as np
 
-sys.path.insert(0, str(Path(__file__).parent.parent.parent))
-from scripts.analyse.analyser_fiabilite import charger_predicteurs_finaux
+sys.path.insert(0, str(Path(__file__).parents[3]))
+from scripts.analyse.fiabilite.analyser_fiabilite import charger_predicteurs_finaux
 from src.conversion.conversion import risque_vers_age_biologique
 from src.prediction.prediction_lot import BIOMARQUEURS
 
 GRAINE = 42
-CHEMIN_SORTIE = Path("results/fiabilite")
+CHEMIN_SORTIE = Path("results/coherence")
 NB_BIOMARQUEURS = 9
 NIVEAUX_MANQUANTS = list(range(0, 8))
 NB_TIRAGES = 20

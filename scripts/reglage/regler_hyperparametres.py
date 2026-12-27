@@ -18,7 +18,7 @@ jeu augmente x4 pour le FT.
 
 Folds : les memes que les autres modeles (StratifiedKFold 5, graine 42). Evaluation sur
 chaque fold de validation, de 0 a 7 biomarqueurs masques, avec les memes masques que
-scripts/analyse/analyser_folds_cv.py. Le test NHANES IV n'est pas utilise.
+scripts/analyse/fiabilite/analyser_folds_cv.py. Le test NHANES IV n'est pas utilise.
 
 Critere et regle de choix :
     1. Critere : Brier moyen sur les 8 niveaux de masquage, dans chaque fold, puis
@@ -54,7 +54,7 @@ from sklearn.model_selection import StratifiedKFold, train_test_split
 from sklearn.preprocessing import StandardScaler
 
 sys.path.insert(0, str(Path(__file__).parent.parent.parent))
-from scripts.analyse.analyser_fiabilite import (
+from scripts.analyse.fiabilite.analyser_fiabilite import (
     CHEMIN_TRAIN, GRAINE, NIVEAUX_MANQUANTS, calculer_metriques, charger, tirer_masques_fixes,
 )
 from src.ft_transformer import ft_pytorch

@@ -10,7 +10,7 @@
 
 Les memes masques servent pour les 4 modeles. Resultats dans results/fiabilite/
 (folds_cv.json, folds_cv.npz). Les figures sont tracees par
-scripts/analyse/tracer_figures_manquants.py, a partir de folds_cv.json.
+scripts/analyse/fiabilite/tracer_figures_manquants.py, a partir de folds_cv.json.
 
 Modeles de fold : pour la logistique, le MLP et le FT-Transformer, ceux de la
 configuration retenue par le reglage (models/reglage/, results/reglage/). TabPFN n'a
@@ -25,8 +25,8 @@ import joblib
 import numpy as np
 from sklearn.model_selection import StratifiedKFold
 
-sys.path.insert(0, str(Path(__file__).parent.parent.parent))
-from scripts.analyse.analyser_fiabilite import (
+sys.path.insert(0, str(Path(__file__).parents[3]))
+from scripts.analyse.fiabilite.analyser_fiabilite import (
     CHEMIN_TEST, CHEMIN_TRAIN, DESCRIPTION_MODELES, GRAINE, MODELES, NIVEAUX_MANQUANTS,
     ages_depuis_risques, calculer_metriques, charger, tirer_masques_fixes,
 )
@@ -157,7 +157,7 @@ def main():
                         **{f"probas_oof_{nom}": probas_oof[nom] for nom in MODELES},
                         **{f"ages_test_{nom}": ages_test[nom] for nom in MODELES})
     print(f"\nResultats dans {CHEMIN_SORTIE}/ (folds_cv.json, folds_cv.npz)")
-    print("Figures : python -m scripts.analyse.tracer_figures_manquants")
+    print("Figures : python -m scripts.analyse.fiabilite.tracer_figures_manquants")
 
 
 if __name__ == "__main__":

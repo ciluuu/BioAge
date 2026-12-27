@@ -24,18 +24,18 @@ from pathlib import Path
 import numpy as np
 from sklearn.model_selection import StratifiedKFold
 
-sys.path.insert(0, str(Path(__file__).parent.parent.parent))
-from scripts.analyse.analyser_coherence_folds import charger_tabpfn_fold
-from scripts.analyse.analyser_fiabilite import (
+sys.path.insert(0, str(Path(__file__).parents[3]))
+from scripts.analyse.coherence.analyser_coherence_folds import charger_tabpfn_fold
+from scripts.analyse.fiabilite.analyser_fiabilite import (
     CHEMIN_TEST, CHEMIN_TRAIN, DESCRIPTION_MODELES, GRAINE, MODELES,
     ages_depuis_risques, calculer_metriques, charger, charger_predicteurs_finaux,
 )
-from scripts.analyse.analyser_folds_cv import NOMBRE_FOLDS, charger_predicteurs_fold
+from scripts.analyse.fiabilite.analyser_folds_cv import NOMBRE_FOLDS, charger_predicteurs_fold
 from src.prediction.prediction_lot import BIOMARQUEURS
 
 DOSSIER = Path("results/fiabilite")
 MODELES_VERIFIES = ("logistique", "mlp", "ft_transformer")   # rapides a recalculer
-CHEMIN_SORTIE = DOSSIER / "scenarios.json"
+CHEMIN_SORTIE = Path("results/bilans_partiels/scenarios.json")
 
 NFS = ["lymphocytes_pct", "vgm_fL", "idr_pct", "leucocytes_1000_uL"]
 BIOCHIMIE = ["albumine_g_L", "creatinine_umol_L", "glucose_mmol_L", "pal_U_L"]
