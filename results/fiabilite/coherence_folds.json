@@ -1,0 +1,341 @@
+{
+  "tolerance_ans": 0.1,
+  "modeles": {
+    "logistique": {
+      "croissants_par_fold": [
+        18,
+        18,
+        18,
+        18,
+        18
+      ],
+      "croissants_tolerance_par_fold": [
+        18,
+        18,
+        18,
+        18,
+        18
+      ],
+      "defauts_tolerance_nb_folds": {},
+      "ecart_sexe_profil_par_fold": [
+        -4.819260535098422,
+        -4.3414033474231815,
+        -4.545788499148102,
+        -4.882412787343739,
+        -5.6463447363137504
+      ],
+      "ecart_sexe_profil_modele_final": -4.671060620502828,
+      "par_fold": [
+        {
+          "croissants": 18,
+          "croissants_tolerance": 18,
+          "non_croissants": [],
+          "non_croissants_tolerance": [],
+          "ecart_sexe_profil": -4.819260535098422
+        },
+        {
+          "croissants": 18,
+          "croissants_tolerance": 18,
+          "non_croissants": [],
+          "non_croissants_tolerance": [],
+          "ecart_sexe_profil": -4.3414033474231815
+        },
+        {
+          "croissants": 18,
+          "croissants_tolerance": 18,
+          "non_croissants": [],
+          "non_croissants_tolerance": [],
+          "ecart_sexe_profil": -4.545788499148102
+        },
+        {
+          "croissants": 18,
+          "croissants_tolerance": 18,
+          "non_croissants": [],
+          "non_croissants_tolerance": [],
+          "ecart_sexe_profil": -4.882412787343739
+        },
+        {
+          "croissants": 18,
+          "croissants_tolerance": 18,
+          "non_croissants": [],
+          "non_croissants_tolerance": [],
+          "ecart_sexe_profil": -5.6463447363137504
+        }
+      ]
+    },
+    "mlp": {
+      "croissants_par_fold": [
+        17,
+        15,
+        16,
+        14,
+        16
+      ],
+      "croissants_tolerance_par_fold": [
+        17,
+        16,
+        16,
+        14,
+        16
+      ],
+      "defauts_tolerance_nb_folds": {
+        "creatinine_umol_L (homme)": 5,
+        "creatinine_umol_L (femme)": 2,
+        "leucocytes_1000_uL (homme)": 2,
+        "lymphocytes_pct (femme)": 1,
+        "leucocytes_1000_uL (femme)": 1
+      },
+      "ecart_sexe_profil_par_fold": [
+        0.33262143098073693,
+        -1.048727014615423,
+        -3.6435297325418503,
+        -1.1934061493706878,
+        -1.9604951146923497
+      ],
+      "ecart_sexe_profil_modele_final": 1.4825612554816558,
+      "par_fold": [
+        {
+          "croissants": 17,
+          "croissants_tolerance": 17,
+          "non_croissants": [
+            "creatinine_umol_L (homme)"
+          ],
+          "non_croissants_tolerance": [
+            "creatinine_umol_L (homme)"
+          ],
+          "ecart_sexe_profil": 0.33262143098073693
+        },
+        {
+          "croissants": 15,
+          "croissants_tolerance": 16,
+          "non_croissants": [
+            "creatinine_umol_L (homme)",
+            "creatinine_umol_L (femme)",
+            "lymphocytes_pct (femme)"
+          ],
+          "non_croissants_tolerance": [
+            "creatinine_umol_L (homme)",
+            "lymphocytes_pct (femme)"
+          ],
+          "ecart_sexe_profil": -1.048727014615423
+        },
+        {
+          "croissants": 16,
+          "croissants_tolerance": 16,
+          "non_croissants": [
+            "creatinine_umol_L (homme)",
+            "creatinine_umol_L (femme)"
+          ],
+          "non_croissants_tolerance": [
+            "creatinine_umol_L (homme)",
+            "creatinine_umol_L (femme)"
+          ],
+          "ecart_sexe_profil": -3.6435297325418503
+        },
+        {
+          "croissants": 14,
+          "croissants_tolerance": 14,
+          "non_croissants": [
+            "creatinine_umol_L (homme)",
+            "leucocytes_1000_uL (homme)",
+            "creatinine_umol_L (femme)",
+            "leucocytes_1000_uL (femme)"
+          ],
+          "non_croissants_tolerance": [
+            "creatinine_umol_L (homme)",
+            "leucocytes_1000_uL (homme)",
+            "creatinine_umol_L (femme)",
+            "leucocytes_1000_uL (femme)"
+          ],
+          "ecart_sexe_profil": -1.1934061493706878
+        },
+        {
+          "croissants": 16,
+          "croissants_tolerance": 16,
+          "non_croissants": [
+            "creatinine_umol_L (homme)",
+            "leucocytes_1000_uL (homme)"
+          ],
+          "non_croissants_tolerance": [
+            "creatinine_umol_L (homme)",
+            "leucocytes_1000_uL (homme)"
+          ],
+          "ecart_sexe_profil": -1.9604951146923497
+        }
+      ]
+    },
+    "ft_transformer": {
+      "croissants_par_fold": [
+        18,
+        14,
+        18,
+        18,
+        13
+      ],
+      "croissants_tolerance_par_fold": [
+        18,
+        15,
+        18,
+        18,
+        15
+      ],
+      "defauts_tolerance_nb_folds": {
+        "glucose_mmol_L (homme)": 2,
+        "glucose_mmol_L (femme)": 2,
+        "albumine_g_L (homme)": 1,
+        "creatinine_umol_L (homme)": 1
+      },
+      "ecart_sexe_profil_par_fold": [
+        -1.2209203181481882,
+        -0.2759612411509238,
+        -0.5348558733167152,
+        -0.3050843341623306,
+        -0.2374252010546627
+      ],
+      "ecart_sexe_profil_modele_final": -0.7304731104858604,
+      "par_fold": [
+        {
+          "croissants": 18,
+          "croissants_tolerance": 18,
+          "non_croissants": [],
+          "non_croissants_tolerance": [],
+          "ecart_sexe_profil": -1.2209203181481882
+        },
+        {
+          "croissants": 14,
+          "croissants_tolerance": 15,
+          "non_croissants": [
+            "albumine_g_L (homme)",
+            "glucose_mmol_L (homme)",
+            "albumine_g_L (femme)",
+            "glucose_mmol_L (femme)"
+          ],
+          "non_croissants_tolerance": [
+            "albumine_g_L (homme)",
+            "glucose_mmol_L (homme)",
+            "glucose_mmol_L (femme)"
+          ],
+          "ecart_sexe_profil": -0.2759612411509238
+        },
+        {
+          "croissants": 18,
+          "croissants_tolerance": 18,
+          "non_croissants": [],
+          "non_croissants_tolerance": [],
+          "ecart_sexe_profil": -0.5348558733167152
+        },
+        {
+          "croissants": 18,
+          "croissants_tolerance": 18,
+          "non_croissants": [],
+          "non_croissants_tolerance": [],
+          "ecart_sexe_profil": -0.3050843341623306
+        },
+        {
+          "croissants": 13,
+          "croissants_tolerance": 15,
+          "non_croissants": [
+            "creatinine_umol_L (homme)",
+            "glucose_mmol_L (homme)",
+            "albumine_g_L (femme)",
+            "creatinine_umol_L (femme)",
+            "glucose_mmol_L (femme)"
+          ],
+          "non_croissants_tolerance": [
+            "creatinine_umol_L (homme)",
+            "glucose_mmol_L (homme)",
+            "glucose_mmol_L (femme)"
+          ],
+          "ecart_sexe_profil": -0.2374252010546627
+        }
+      ]
+    },
+    "tabpfn": {
+      "croissants_par_fold": [
+        17,
+        14,
+        17,
+        17,
+        17
+      ],
+      "croissants_tolerance_par_fold": [
+        18,
+        14,
+        18,
+        18,
+        17
+      ],
+      "defauts_tolerance_nb_folds": {
+        "crp_mg_L (femme)": 2,
+        "creatinine_umol_L (homme)": 1,
+        "crp_mg_L (homme)": 1,
+        "pal_U_L (homme)": 1
+      },
+      "ecart_sexe_profil_par_fold": [
+        -2.667695607305646,
+        -3.020127521415219,
+        -2.9317414192101126,
+        -2.573337335245469,
+        -4.221813707525115
+      ],
+      "ecart_sexe_profil_modele_final": -3.6775703468141074,
+      "par_fold": [
+        {
+          "croissants": 17,
+          "croissants_tolerance": 18,
+          "non_croissants": [
+            "crp_mg_L (femme)"
+          ],
+          "non_croissants_tolerance": [],
+          "ecart_sexe_profil": -2.667695607305646
+        },
+        {
+          "croissants": 14,
+          "croissants_tolerance": 14,
+          "non_croissants": [
+            "creatinine_umol_L (homme)",
+            "crp_mg_L (homme)",
+            "pal_U_L (homme)",
+            "crp_mg_L (femme)"
+          ],
+          "non_croissants_tolerance": [
+            "creatinine_umol_L (homme)",
+            "crp_mg_L (homme)",
+            "pal_U_L (homme)",
+            "crp_mg_L (femme)"
+          ],
+          "ecart_sexe_profil": -3.020127521415219
+        },
+        {
+          "croissants": 17,
+          "croissants_tolerance": 18,
+          "non_croissants": [
+            "pal_U_L (homme)"
+          ],
+          "non_croissants_tolerance": [],
+          "ecart_sexe_profil": -2.9317414192101126
+        },
+        {
+          "croissants": 17,
+          "croissants_tolerance": 18,
+          "non_croissants": [
+            "crp_mg_L (femme)"
+          ],
+          "non_croissants_tolerance": [],
+          "ecart_sexe_profil": -2.573337335245469
+        },
+        {
+          "croissants": 17,
+          "croissants_tolerance": 17,
+          "non_croissants": [
+            "crp_mg_L (femme)"
+          ],
+          "non_croissants_tolerance": [
+            "crp_mg_L (femme)"
+          ],
+          "ecart_sexe_profil": -4.221813707525115
+        }
+      ]
+    }
+  }
+}

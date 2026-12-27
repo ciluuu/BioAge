@@ -9,6 +9,10 @@ d'autres metriques sans tout relancer.
 On mesure aussi l'effet du sexe sur donnees completes : pour chaque personne,
 on predit avec son sexe reel puis avec l'autre sexe, et on compare les ages.
 Une logistique age + sexe entrainee sur NHANES III sert de reference.
+
+Les 4 modeles sont les versions finales (voir DESCRIPTION_MODELES). TabPFN n'a
+pas change : ses probabilites et son effet du sexe sont relus dans les resultats
+precedents (memes masques, memes graines), ce qui evite environ 13 h de calcul.
 """
 import json
 import sys
@@ -24,11 +28,11 @@ from sklearn.preprocessing import StandardScaler
 sys.path.insert(0, str(Path(__file__).parent.parent.parent))
 from src.conversion.conversion import risque_vers_age_biologique
 from src.evaluation import ece
-from src.ft_transformer.ft_transformer import charger_modele_ft
+from src.ft_transformer.ft_pytorch import charger_modele as charger_modele_ft_pytorch
 from src.mlp.mlp import charger_modele as charger_modele_mlp
 from src.prediction.prediction_lot import (
-    BIOMARQUEURS, moyennes_train_bio, predire_lot_ft,
-    predire_lot_logistique, predire_lot_mlp, predire_lot_tabpfn,
+    BIOMARQUEURS, predire_lot_ft_pytorch, predire_lot_logistique,
+    predire_lot_mlp, predire_lot_tabpfn,
 )
 from src.tabpfn.tabpfn import charger_modele_tabpfn
 
@@ -36,10 +40,20 @@ GRAINE = 42
 CHEMIN_TRAIN = Path("data/processed/train.csv")
 CHEMIN_TEST = Path("data/processed/test.csv")
 CHEMIN_SORTIE = Path("results/fiabilite")
+CHEMIN_FT_PYTORCH = Path("models/ft_pytorch.pt")
 NB_BIOMARQUEURS = 9
 NIVEAUX_MANQUANTS = list(range(0, 8))
 NB_REPETITIONS = 5
 METRIQUES = ("auc", "brier", "ece")
+MODELES = ("logistique", "mlp", "ft_transformer", "tabpfn")
+MODELES_REUTILISES = ("tabpfn",)     # modele inchange : resultats relus, pas recalcules
+DESCRIPTION_MODELES = {
+    "logistique": "logistique reglee (C retenu dans results/reglage/reglage_logistique.json)",
+    "mlp": "MLP regle (results/reglage/reglage_mlp.json), early stopping sur la log loss",
+    "ft_transformer": "FT-Transformer PyTorch regle, token manquant appris "
+                      "(results/reglage/reglage_ft.json)",
+    "tabpfn": "TabPFN, contexte de 5 000 lignes, NaN natifs",
+}
 COULEURS = {"logistique": "#1f77b4", "mlp": "#ff7f0e",
             "ft_transformer": "#2ca02c", "tabpfn": "#d62728"}
 
@@ -51,6 +65,29 @@ def charger(chemin):
     X = df[["age", "est_femme"] + BIOMARQUEURS].to_numpy(dtype=np.float32)
     y = df["deces_10_ans"].to_numpy(dtype=int)
     return X, y
+
+
+def charger_predicteurs_finaux(sans=()):
+    """Les modeles finaux, chacun sous forme de fonction (X, presents) -> probas.
+
+    Parameters
+    ----------
+    sans : sequence of str
+        Modeles a ne pas charger (par exemple ceux dont on relit les resultats).
+    """
+    predicteurs = {}
+    if "logistique" not in sans:
+        predicteurs["logistique"] = predire_lot_logistique
+    if "mlp" not in sans:
+        donnees_mlp = charger_modele_mlp()
+        predicteurs["mlp"] = lambda X, p: predire_lot_mlp(donnees_mlp, X, p)
+    if "ft_transformer" not in sans:
+        donnees_ft = charger_modele_ft_pytorch(CHEMIN_FT_PYTORCH)
+        predicteurs["ft_transformer"] = lambda X, p: predire_lot_ft_pytorch(donnees_ft, X, p)
+    if "tabpfn" not in sans:
+        modele_tabpfn = charger_modele_tabpfn()
+        predicteurs["tabpfn"] = lambda X, p: predire_lot_tabpfn(modele_tabpfn, X, p)
+    return predicteurs
 
 
 def tirer_masques_fixes(n_lignes, n_manquants, graine):
@@ -80,7 +117,7 @@ def ages_depuis_risques(risques):
 
 
 def predire_tous_niveaux(predicteurs, X, y):
-    """Probas des 4 modeles pour chaque niveau de masquage et chaque tirage.
+    """Probas des modeles pour chaque niveau de masquage et chaque tirage.
 
     Returns
     -------
@@ -99,6 +136,24 @@ def predire_tous_niveaux(predicteurs, X, y):
             aucs = [roc_auc_score(y, probas[nom][i, r]) for r in range(NB_REPETITIONS)]
             print(f"  {nom:15s} | AUC = {np.mean(aucs):.4f} +/- {np.std(aucs):.4f}")
     return probas
+
+
+def relire_resultats_precedents(noms):
+    """Probas et effet du sexe deja calcules pour les modeles inchanges.
+
+    Returns
+    -------
+    probas : dict
+        nom -> ndarray (nb niveaux, NB_REPETITIONS, n).
+    effet_sexe : dict
+        nom -> {ecart_moyen_ans, ecart_median_ans}.
+    """
+    sauvegarde = np.load(CHEMIN_SORTIE / "probas_vs_manquants.npz")
+    with open(CHEMIN_SORTIE / "auc_vs_manquants.json") as fichier:
+        anciens = json.load(fichier)
+    probas = {nom: sauvegarde[f"probas_{nom}"] for nom in noms}
+    effet_sexe = {nom: anciens["effet_sexe"][nom] for nom in noms}
+    return probas, effet_sexe
 
 
 def resumer_metriques(probas, y, est_femme):
@@ -184,19 +239,13 @@ def main():
     est_femme = X[:, 1].astype(int)
     print(f"Test : {len(X)} personnes, {y.mean():.1%} de deces a 10 ans, {est_femme.mean():.0%} de femmes")
 
-    print("\nChargement des 4 modeles...")
-    donnees_mlp = charger_modele_mlp()
-    modele_ft = charger_modele_ft()
-    modele_tabpfn = charger_modele_tabpfn()
-    moyennes_bio = moyennes_train_bio()
-    predicteurs = {
-        "logistique": predire_lot_logistique,
-        "mlp": lambda X, p: predire_lot_mlp(donnees_mlp, X, p),
-        "ft_transformer": lambda X, p: predire_lot_ft(modele_ft, X, p, moyennes_bio),
-        "tabpfn": lambda X, p: predire_lot_tabpfn(modele_tabpfn, X, p),
-    }
+    print(f"\nModeles relus dans les resultats precedents : {', '.join(MODELES_REUTILISES)}")
+    probas_relues, effet_sexe_relu = relire_resultats_precedents(MODELES_REUTILISES)
+    print("Chargement des autres modeles...")
+    predicteurs = charger_predicteurs_finaux(sans=MODELES_REUTILISES)
 
-    probas = predire_tous_niveaux(predicteurs, X, y)
+    probas_calculees = predire_tous_niveaux(predicteurs, X, y)
+    probas = {nom: probas_calculees.get(nom, probas_relues.get(nom)) for nom in MODELES}
     np.savez_compressed(CHEMIN_SORTIE / "probas_vs_manquants.npz", y=y, est_femme=est_femme,
                         **{f"probas_{nom}": p for nom, p in probas.items()})
 
@@ -209,9 +258,12 @@ def main():
     effet_sexe["reference_age_sexe"] = ecart_femme_homme(
         reference, X, reference(X, presents_complets)
     )
-    for nom, predire_lot in predicteurs.items():
-        # probas[nom][0, 0] = predictions sur le test complet, sexe reel
-        effet_sexe[nom] = ecart_femme_homme(predire_lot, X, probas[nom][0, 0])
+    for nom in MODELES:
+        if nom in predicteurs:
+            # probas[nom][0, 0] = predictions sur le test complet, sexe reel
+            effet_sexe[nom] = ecart_femme_homme(predicteurs[nom], X, probas[nom][0, 0])
+        else:
+            effet_sexe[nom] = effet_sexe_relu[nom]
     for nom, valeurs in effet_sexe.items():
         print(f"  {nom:20s} | moyen {valeurs['ecart_moyen_ans']:+5.1f} ans | "
               f"median {valeurs['ecart_median_ans']:+5.1f} ans")
@@ -219,8 +271,9 @@ def main():
     # 'resultats' garde le format de la premiere version (AUC, tout le test),
     # pour que scripts/analyse/tracer_auc_vs_manquants.py marche toujours
     sortie = {
+        "modeles": DESCRIPTION_MODELES,
         "niveaux_manquants": NIVEAUX_MANQUANTS,
-        "resultats": {nom: metriques["tous"][nom]["auc"] for nom in predicteurs},
+        "resultats": {nom: metriques["tous"][nom]["auc"] for nom in MODELES},
         "metriques": metriques,
         "effet_sexe": effet_sexe,
     }

@@ -1,4 +1,10 @@
-"""Entraine le MLP sur NHANES III et evalue sur NHANES IV."""
+"""Entraine le MLP sur NHANES III et evalue sur NHANES IV.
+
+Architecture : celle retenue par le reglage des hyperparametres
+(results/reglage/reglage_mlp.json, scripts/reglage/regler_hyperparametres.py).
+Early stopping sur la log loss d'une validation de 10 % des personnes (version
+complete + 3 copies masquees), comme dans le reglage.
+"""
 import json
 import sys
 from pathlib import Path
@@ -17,6 +23,7 @@ from src.mlp.mlp import (
 
 GRAINE = 42
 CHEMIN_SORTIE = Path("results/mlp")
+CHEMIN_REGLAGE = Path("results/reglage/reglage_mlp.json")
 BIOMARQUEURS = [
     "albumine_g_L", "creatinine_umol_L", "glucose_mmol_L",
     "crp_mg_L", "lymphocytes_pct", "vgm_fL",
@@ -39,7 +46,14 @@ def charger_donnees():
     )
 
 
-def entrainer_modele_final(X_train, y_train, X_test, y_test):
+def charger_config_retenue(chemin=CHEMIN_REGLAGE):
+    """Configuration retenue par le reglage des hyperparametres."""
+    with open(chemin) as fichier:
+        reglage = json.load(fichier)
+    return reglage["configurations"][reglage["choix"]["retenue"]]["config"]
+
+
+def entrainer_modele_final(X_train, y_train, X_test, y_test, config):
     """Split 90/10 pour l'early stopping, entraine, evalue sur le test."""
     X_tr, X_val, y_tr, y_val = train_test_split(
         X_train, y_train, test_size=0.1, random_state=GRAINE, stratify=y_train,
@@ -48,13 +62,17 @@ def entrainer_modele_final(X_train, y_train, X_test, y_test):
     X_val_std = (X_val - moyennes) / ecarts_types
     X_test_std = (X_test - moyennes) / ecarts_types
 
-    modele = entrainer_avec_early_stopping(X_tr_std, y_tr, X_val_std, y_val)
+    modele = entrainer_avec_early_stopping(
+        X_tr_std, y_tr, X_val_std, y_val,
+        dropout=config["dropout"], couches=tuple(config["couches"]),
+    )
     probas = predire_probas(modele, ajouter_masque_complet(X_test_std))
 
     metriques = {
         "auc": float(roc_auc_score(y_test, probas)),
         "brier": float(brier_score_loss(y_test, probas)),
         "ece": float(ece(y_test, probas, n_bins=10)),
+        "config": config,
     }
     return modele, moyennes, ecarts_types, metriques
 
@@ -68,11 +86,13 @@ def sauvegarder_metriques(metriques, chemin):
 
 def main():
     X_train, y_train, X_test, y_test = charger_donnees()
+    config = charger_config_retenue()
     print(f"Train : {len(y_train)}  |  Test : {len(y_test)}")
+    print(f"Configuration retenue par le reglage : {config}")
 
     print("\nEntrainement du MLP (split 90/10 pour early stopping)")
     modele, moyennes, ecarts_types, metriques = entrainer_modele_final(
-        X_train, y_train, X_test, y_test,
+        X_train, y_train, X_test, y_test, config,
     )
     print(f"  AUC={metriques['auc']:.4f}  Brier={metriques['brier']:.4f}  ECE={metriques['ece']:.4f}")
 
