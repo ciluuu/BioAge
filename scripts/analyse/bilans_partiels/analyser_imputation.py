@@ -20,6 +20,8 @@ Trois etudes, une seule commande (option --etude) :
         NHANES III hors fold (modeles de fold, donneurs = partie entrainement du
         fold), puis test NHANES IV une seule fois (modeles finaux, donneurs = tout
         NHANES III). Donne aussi l'ecart-type de (age biologique - age civil).
+        Enregistre aussi le risque, l'age et la marge de chaque personne
+        (predictions_imputation.npz), relus par comparer_options_application.py.
     tabpfn (plusieurs heures) : les 4 modeles sur un echantillon fixe de
         TAILLE_ECHANTILLON personnes par cohorte, 4 scenarios seulement. TabPFN
         demande 10 predictions par personne : l'etude complete prendrait des jours.
@@ -63,6 +65,7 @@ DOSSIER = Path("results/bilans_partiels")
 SORTIES = {"principale": DOSSIER / "imputation.json",
            "tabpfn": DOSSIER / "imputation_tabpfn.json",
            "donneurs": DOSSIER / "imputation_donneurs.json"}
+CHEMIN_PREDICTIONS = DOSSIER / "predictions_imputation.npz"
 
 
 # ---------- Outils communs aux trois etudes ----------
@@ -147,6 +150,33 @@ def resumer(y, age_civil, sorties):
     return resultats
 
 
+def aplatir(arbre, prefixe):
+    """Transforme les sorties imbriquees de predire() en tableaux nommes.
+
+    Exemple de nom : "nhanes4_test__logistique__nfs_seule__imputation__age".
+    """
+    if isinstance(arbre, dict):
+        return {nom: tableau for cle, sous_arbre in arbre.items()
+                for nom, tableau in aplatir(sous_arbre, f"{prefixe}__{cle}").items()}
+    return {prefixe: np.asarray(arbre, dtype=np.float32)}
+
+
+def enregistrer_predictions(cohortes):
+    """Enregistre les predictions de chaque personne, pour les analyses qui les relisent.
+
+    Parameters
+    ----------
+    cohortes : dict
+        nom de cohorte -> (sorties de predire(), indices des personnes dans le CSV).
+    """
+    tableaux = {}
+    for nom_cohorte, (sorties, indices) in cohortes.items():
+        tableaux[f"{nom_cohorte}__indices"] = indices
+        tableaux.update(aplatir(sorties, nom_cohorte))
+    np.savez_compressed(CHEMIN_PREDICTIONS, **tableaux)
+    print(f"\nPredictions par personne dans {CHEMIN_PREDICTIONS}")
+
+
 def afficher(titre, resultats):
     print(f"\n=== {titre} ===")
     tranches = [f"{bas}-{haut - 1}" for bas, haut in TRANCHES_AGE]
@@ -195,6 +225,8 @@ def etude_principale():
                        X4, configurations(len(X4), lambda k: GRAINE), MODELES_RAPIDES)
     test = resumer(y4, X4[:, 0], sorties4)
     afficher("Test NHANES IV", test)
+    enregistrer_predictions({"nhanes3_hors_fold": (sorties3, idx),
+                             "nhanes4_test": (sorties4, np.arange(len(X4)))})
     return {"nhanes3": nhanes3, "test": test}
 
 
